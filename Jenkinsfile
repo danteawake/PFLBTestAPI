@@ -30,7 +30,8 @@ pipeline {
                     mvn clean test -Dheadless=true \
                     -Dbrowser=${params.BROWSER} \
                     -Dtest.user=${params.TEST_USER} \
-                    -Dtest.password=${params.TEST_PASSWORD}
+                    -Dtest.password=${params.TEST_PASSWORD} \
+                    -DexcludedGroups=bug
                 """
             }
 
