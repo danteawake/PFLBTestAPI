@@ -11,11 +11,11 @@ import static com.codeborne.selenide.Selenide.sleep;
 @Log4j2
 public class CreateHousePage extends BasePage {
 
-    private final SelenideElement floorCountInput = $x("//input[@id='floor_send']");
-    private final SelenideElement priceInput = $x("//input[@id='price_send']");
-    private final SelenideElement pushButton = $x("//button[contains(@class,'tableButton')]");
-    private final SelenideElement statusButton = $x("//button[contains(@class,'status')]");
-    private final SelenideElement resultButton = $x("//button[contains(@class,'newId')]");
+    private final SelenideElement floorCountInput = $x("//input[@id='floor_send']"),
+            priceInput = $x("//input[@id='price_send']"),
+            pushButton = $x("//button[contains(@class,'tableButton')]"),
+            statusButton = $x("//button[contains(@class,'status')]"),
+            resultButton = $x("//button[contains(@class,'newId')]");
 
     @Step("Открыть страницу создания дома")
     public CreateHousePage openPage() {
