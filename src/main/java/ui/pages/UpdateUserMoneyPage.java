@@ -11,10 +11,10 @@ import static com.codeborne.selenide.Selenide.*;
 @Log4j2
 public class UpdateUserMoneyPage extends BasePage {
 
-    private final SelenideElement userIdInput = $("#id_send");
-    private final SelenideElement moneyInput = $("#money_send");
-    private final SelenideElement pushButton = $("button.tableButton");
-    private final SelenideElement statusButton = $("button.status");
+    private final SelenideElement userIdInput = $("#id_send"),
+            moneyInput = $("#money_send"),
+            pushButton = $("button.tableButton"),
+            statusButton = $("button.status");
 
     @Step("Открыть страницу добавления денег")
     public UpdateUserMoneyPage openPage() {

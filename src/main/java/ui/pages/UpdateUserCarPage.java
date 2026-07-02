@@ -11,12 +11,12 @@ import static com.codeborne.selenide.Selenide.sleep;
 @Log4j2
 public class UpdateUserCarPage extends BasePage {
 
-    private final SelenideElement userIdInput = $x("//input[@id='id_send']");
-    private final SelenideElement carIdInput = $x("//input[@id='car_send']");
-    private final SelenideElement buyRadio = $x("//input[@type='radio' and @value='buyCar']");
-    private final SelenideElement sellRadio = $x("//input[@type='radio' and @value='sellCar']");
-    private final SelenideElement pushButton = $x("//button[contains(@class,'tableButton')]");
-    private final SelenideElement statusButton = $x("//button[contains(@class,'status')]");
+    private final SelenideElement userIdInput = $x("//input[@id='id_send']"),
+            carIdInput = $x("//input[@id='car_send']"),
+            buyRadio = $x("//input[@type='radio' and @value='buyCar']"),
+            sellRadio = $x("//input[@type='radio' and @value='sellCar']"),
+            pushButton = $x("//button[contains(@class,'tableButton')]"),
+            statusButton = $x("//button[contains(@class,'status')]");
 
     @Step("Открыть страницу Users -> Buy or sell car")
     public UpdateUserCarPage openPage() {

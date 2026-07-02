@@ -11,12 +11,12 @@ import static com.codeborne.selenide.Selenide.sleep;
 @Log4j2
 public class UpdateUserHousePage extends BasePage {
 
-    private final SelenideElement userIdInput = $x("//input[@id='id_send']");
-    private final SelenideElement houseIdInput = $x("//input[@id='house_send']");
-    private final SelenideElement settleRadio = $x("//input[@type='radio' and @value='settle']");
-    private final SelenideElement evictRadio = $x("//input[@type='radio' and @value='evict']");
-    private final SelenideElement pushButton = $x("//button[contains(@class,'tableButton')]");
-    private final SelenideElement statusButton = $x("//button[contains(@class,'status')]");
+    private final SelenideElement userIdInput = $x("//input[@id='id_send']"),
+            houseIdInput = $x("//input[@id='house_send']"),
+            settleRadio = $x("//input[@type='radio' and @value='settle']"),
+            evictRadio = $x("//input[@type='radio' and @value='evict']"),
+            pushButton = $x("//button[contains(@class,'tableButton')]"),
+            statusButton = $x("//button[contains(@class,'status')]");
 
     @Step("Открыть страницу Houses -> Settle or evict user")
     public UpdateUserHousePage openPage() {
