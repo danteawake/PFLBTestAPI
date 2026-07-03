@@ -30,11 +30,9 @@ public class UserAPITest extends BaseAPITest {
     public void checkAddMoney() {
         double initialMoney = 500.0;
         double addedMoney = 300.0;
-
         // 1. Создаём пользователя со случайными данными и балансом 500
         UserResponse createdUser = UserAdapter.createRandomUser(initialMoney);
         int userId = createdUser.id;
-
         // 2. Отправляем запрос и проверяем JSON Schema
         UserResponse updatedUser = given()
                 .spec(BaseAdapter.getAuthenticatedSpec())
@@ -49,7 +47,7 @@ public class UserAPITest extends BaseAPITest {
                 .as(UserResponse.class);
 
         double expectedBalance = initialMoney + addedMoney;
-        Assert.assertEquals(updatedUser.money, expectedBalance, 0.01,
+        Assert.assertEquals(updatedUser.money, expectedBalance,
                 "Баланс пользователя не совпадает с ожидаемым!");
     }
 
@@ -65,7 +63,6 @@ public class UserAPITest extends BaseAPITest {
         // 1. Создаём пользователя со случайными данными и балансом 10000
         UserResponse createdUser = UserAdapter.createRandomUser(10000.0);
         int userId = createdUser.id;
-
         // 2. Создаём машину
         CarRequest carRequest = CarRequest.builder()
                 .engineType("Gasoline")
@@ -76,12 +73,9 @@ public class UserAPITest extends BaseAPITest {
 
         CarResponse createdCar = CarAdapter.createCar(carRequest);
         int carId = createdCar.id;
-
         // 3. Покупаем машину (предусловие)
         CarAdapter.buyCar(userId, carId);
-
-        // 4. Продаём машину (проверяем эндпоинт)
-        // Проверяем JSON Schema в ответе
+        // 4. Продаём машину (проверяем эндпоинт), проверяем JSON Schema в ответе
         UserResponse updatedUser = given()
                 .spec(BaseAdapter.getAuthenticatedSpec())
                 .pathParam("userId", userId)
@@ -93,7 +87,6 @@ public class UserAPITest extends BaseAPITest {
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("schema/UserSchema.json"))
                 .extract()
                 .as(UserResponse.class);
-
         // 5. Проверяем, что машина больше не привязана к пользователю
         // БАГ! GET /user/{userId}/cars возвращает 204 вместо 200
         List<CarResponse> userCars = CarAdapter.getUserCars(userId);
@@ -114,7 +107,6 @@ public class UserAPITest extends BaseAPITest {
         // 1. Создаём пользователя со случайными данными и балансом 20000
         UserResponse createdUser = UserAdapter.createRandomUser(20000.0);
         int userId = createdUser.id;
-
         // 2. Создаём дом
         int floorCount = 2;
         double price = 10000.0;
@@ -128,9 +120,7 @@ public class UserAPITest extends BaseAPITest {
 
         HouseResponse createdHouse = HouseAdapter.createHouse(request);
         int houseId = createdHouse.id;
-
-        // 3. Заселяем пользователя в дом (ПРОВЕРЯЕМ ЭНДПОИНТ)
-        // Проверяем JSON Schema в ответе
+        // 3. Заселяем пользователя в дом (проверяем эндпоинт), проверяем JSON Schema в ответе
         HouseResponse updatedHouse = given()
                 .spec(BaseAdapter.getAuthenticatedSpec())
                 .pathParam("houseId", houseId)

@@ -1,15 +1,14 @@
 package api.adapters;
 
-import io.restassured.module.jsv.JsonSchemaValidator;
 import api.models.house.HouseRequest;
 import api.models.house.HouseResponse;
+import io.restassured.module.jsv.JsonSchemaValidator;
 
 import static io.restassured.RestAssured.given;
 
 public class HouseAdapter extends BaseAdapter {
 
     public static HouseResponse createHouse(HouseRequest houseRequest) {
-
         return given()
                 .spec(BaseAdapter.getAuthenticatedSpec())
                 .body(gson.toJson(houseRequest))

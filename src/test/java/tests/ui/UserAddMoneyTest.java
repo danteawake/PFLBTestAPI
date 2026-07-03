@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 
 public class UserAddMoneyTest extends BaseTest {
 
-    @Test(priority = 1, description = "1. Добавление денег (положительная сумма)")
+    @Test(priority = 1, description = "1. Добавление денег пользователю (положительная сумма)")
     @Description("Пользователь добавляет положительную сумму, баланс увеличивается")
     @Feature("Users UI")
     @Story("Добавление денег")
@@ -24,7 +24,7 @@ public class UserAddMoneyTest extends BaseTest {
                 .checkBalance(1100);// баланс увеличился
     }
 
-    @Test(priority = 2, description = "2. Добавление отрицательной суммы")
+    @Test(priority = 2, description = "2. Добавление отрицательной суммы пользователю")
     @Description("Пользователь пытается добавить отрицательную сумму — ошибка")
     @Feature("Users UI")
     @Story("Добавление денег")
@@ -39,8 +39,8 @@ public class UserAddMoneyTest extends BaseTest {
                 .checkStatus("Incorrect input data");   // Баланс не проверяем на UI (не отображается при ошибке)
     }
 
-    @Test(priority = 3, description = "3. Добавление нулевой суммы")
-    @Description("Пользователь добавляет 0 — ошибка (сервер не принимает 0)")
+    @Test(priority = 3, description = "3. Добавление нулевой суммы пользователю")
+    @Description("Пользователь добавляет сумму 0 — ошибка (сервер не принимает 0)")
     @Feature("Users UI")
     @Story("Добавление денег")
     @Owner("Якушин Андрей")

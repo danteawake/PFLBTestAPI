@@ -29,16 +29,13 @@ public class UpdateUserCarPage extends BasePage {
     @Step("Купить машину с ID {carId} для пользователя {userId}")
     public UpdateUserCarPage buyCar(int userId, int carId) {
         log.info("Покупка машины (ID: {}) для пользователя {}", carId, userId);
-
         // Вводим ID пользователя и машины
         userIdInput.setValue(String.valueOf(userId));
         carIdInput.setValue(String.valueOf(carId));
-
         // Выбираем radio-кнопку BUY
         buyRadio.shouldBe(visible).click();
         log.info("Выбран режим: BUY (radio)");
         sleep(500); // небольшая задержка для активации
-
         // Нажимаем PUSH TO API
         pushButton.shouldBe(visible).click();
         log.info("Кнопка PUSH TO API нажата (покупка)");
@@ -49,16 +46,13 @@ public class UpdateUserCarPage extends BasePage {
     @Step("Продать машину с ID {carId} у пользователя {userId}")
     public UpdateUserCarPage sellCar(int userId, int carId) {
         log.info("Продажа машины (ID: {}) у пользователя {}", carId, userId);
-
         // Вводим ID пользователя и машины
         userIdInput.setValue(String.valueOf(userId));
         carIdInput.setValue(String.valueOf(carId));
-
         // Выбираем radio-кнопку SELL
         sellRadio.shouldBe(visible).click();
         log.info("Выбран режим: SELL (radio)");
         sleep(500); // небольшая задержка для активации
-
         // Нажимаем PUSH TO API
         pushButton.shouldBe(visible).click();
         log.info("Кнопка PUSH TO API нажата (продажа)");

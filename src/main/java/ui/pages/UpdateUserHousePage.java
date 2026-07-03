@@ -29,7 +29,6 @@ public class UpdateUserHousePage extends BasePage {
     @Step("Заселить пользователя {userId} в дом {houseId}")
     public UpdateUserHousePage settleUser(int userId, int houseId) {
         log.info("Заселение пользователя {} в дом {}", userId, houseId);
-
         userIdInput.setValue(String.valueOf(userId));
         houseIdInput.setValue(String.valueOf(houseId));
 
@@ -46,7 +45,6 @@ public class UpdateUserHousePage extends BasePage {
     @Step("Выселить пользователя {userId} из дома {houseId}")
     public UpdateUserHousePage evictUser(int userId, int houseId) {
         log.info("Выселение пользователя {} из дома {}", userId, houseId);
-
         userIdInput.setValue(String.valueOf(userId));
         houseIdInput.setValue(String.valueOf(houseId));
 

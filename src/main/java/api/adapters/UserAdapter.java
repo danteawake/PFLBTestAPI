@@ -1,15 +1,14 @@
 package api.adapters;
 
-import com.github.javafaker.Faker;
 import api.models.user.UserRequest;
 import api.models.user.UserResponse;
+import com.github.javafaker.Faker;
 
 import static io.restassured.RestAssured.given;
 
 public class UserAdapter extends BaseAdapter {
 
     public static UserResponse createUser(UserRequest userRq) {
-
         return given()
                 .spec(getAuthenticatedSpec())
                 .body(gson.toJson(userRq))
@@ -22,7 +21,6 @@ public class UserAdapter extends BaseAdapter {
     }
 
     public static UserResponse getUser(int userId) {
-
         return given()
                 .spec(getAuthenticatedSpec())
                 .pathParam("userId", userId)
@@ -65,8 +63,8 @@ public class UserAdapter extends BaseAdapter {
 
         return createUser(userRequest);
     }
-    public static void deleteUser(int userId) {
 
+    public static void deleteUser(int userId) {
         given()
                 .spec(getAuthenticatedSpec())
                 .pathParam("userId", userId)
