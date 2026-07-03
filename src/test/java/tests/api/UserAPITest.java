@@ -91,8 +91,13 @@ public class UserAPITest extends BaseAPITest {
         // БАГ! GET /user/{userId}/cars возвращает 204 вместо 200
         List<CarResponse> userCars = CarAdapter.getUserCars(userId);
 
-        boolean carFound = userCars.stream()
-                .anyMatch(car -> car.id == carId);
+        boolean carFound = false;
+        for (CarResponse car : userCars) {
+            if (car.id == carId) {
+                carFound = true;
+                break;
+            }
+        }
 
         Assert.assertFalse(carFound, "Машина " + carId + " всё ещё привязана к пользователю " + userId);
     }
@@ -132,5 +137,15 @@ public class UserAPITest extends BaseAPITest {
                 .body(JsonSchemaValidator.matchesJsonSchemaInClasspath("schema/HouseSchema.json"))
                 .extract()
                 .as(HouseResponse.class);
+        // 4. Проверяем, что пользователь реально появился в списке жильцов дома
+        boolean userIsLodger = false;
+        for (HouseResponse.UserResponse lodger : updatedHouse.lodgers) {
+            if (lodger.id == userId) {
+                userIsLodger = true;
+                break;
+            }
+        }
+
+        Assert.assertTrue(userIsLodger, "Пользователь " + userId + " не найден среди жильцов дома " + houseId);
     }
 }
