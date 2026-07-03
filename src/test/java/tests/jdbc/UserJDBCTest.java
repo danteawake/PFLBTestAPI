@@ -1,13 +1,13 @@
 package tests.jdbc;
 
 import api.adapters.UserAdapter;
+import api.models.user.UserResponse;
 import com.github.javafaker.Faker;
 import db.UserDBConnection;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Owner;
 import io.qameta.allure.Story;
-import api.models.user.UserResponse;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -26,17 +26,14 @@ public class UserJDBCTest extends BaseJDBCTest {
         double randomBalance = faker.number().numberBetween(1, 1000000);
         UserResponse createdUser = UserAdapter.createRandomUser(randomBalance);
         int userId = createdUser.id;
-
         // 2. Получаем баланс из API
         UserResponse userFromApi = UserAdapter.getUser(userId);
         double balanceFromApi = userFromApi.money;
-
         // 3. Получаем баланс из БД
         UserDBConnection userDB = new UserDBConnection();
         userDB.connect();
         double balanceFromDB = userDB.getUserBalanceFromDB(userId);
         userDB.close();
-
         // 4. Сравниваем балансы (API и БД должны совпадать)
         Assert.assertEquals(balanceFromApi, balanceFromDB,
                 "Баланс в API и БД не совпадают!");

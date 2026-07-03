@@ -28,7 +28,6 @@ public class CreateHousePage extends BasePage {
     @Step("Создать дом с этажностью {floorCount} и ценой {price}")
     public int createHouse(int floorCount, double price) {
         log.info("Создание дома: этажность {}, цена {}", floorCount, price);
-
         openPage();
 
         floorCountInput.setValue(String.valueOf(floorCount));

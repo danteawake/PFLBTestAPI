@@ -16,7 +16,7 @@ public class UpdateUserMoneyPage extends BasePage {
             pushButton = $("button.tableButton"),
             statusButton = $("button.status");
 
-    @Step("Открыть страницу добавления денег")
+    @Step("Открыть страницу добавления денег пользователю")
     public UpdateUserMoneyPage openPage() {
         log.info("Открытие страницы добавления денег");
         open("#/update/users/plusMoney");
@@ -34,7 +34,7 @@ public class UpdateUserMoneyPage extends BasePage {
         return this;
     }
 
-    @Step("Проверить статус добавления денег: {expectedText}")
+    @Step("Проверить статус добавления денег пользователю: {expectedText}")
     public UpdateUserMoneyPage checkStatus(String expectedText) {
         statusButton.shouldBe(visible);
         statusButton.shouldHave(com.codeborne.selenide.Condition.text(expectedText));
@@ -51,7 +51,7 @@ public class UpdateUserMoneyPage extends BasePage {
         return balance;
     }
 
-    @Step("Проверить баланс: ожидаемое значение {expectedBalance}")
+    @Step("Проверить баланс пользователя: ожидаемое значение баланса {expectedBalance}")
     public UpdateUserMoneyPage checkBalance(double expectedBalance) {
         double actualBalance = getCurrentBalance();
         Assert.assertEquals(actualBalance, expectedBalance,

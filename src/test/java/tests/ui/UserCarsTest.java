@@ -13,7 +13,7 @@ public class UserCarsTest extends BaseTest {
     }
 
     @Test(priority = 1,
-            description = "4. Покупка машины с достаточным балансом")
+            description = "4. Покупка машины пользователем с достаточным балансом")
     @Description("Пользователь с достаточным балансом покупает машину")
     @Feature("Users UI")
     @Story("Покупка машины")

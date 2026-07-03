@@ -1,10 +1,10 @@
 package api.adapters;
 
-import io.restassured.module.jsv.JsonSchemaValidator;
-import io.restassured.response.Response;
 import api.models.car.CarRequest;
 import api.models.car.CarRequestUpdate;
 import api.models.car.CarResponse;
+import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.response.Response;
 import org.testng.Assert;
 
 import java.util.Arrays;
@@ -26,6 +26,7 @@ public class CarAdapter extends BaseAdapter {
                 .extract()
                 .as(CarResponse.class);
     }
+
     public static void createCarWithIncorrectEngineType(CarRequest carRq) {
         given()
                 .spec(getAuthenticatedSpec())
@@ -34,7 +35,6 @@ public class CarAdapter extends BaseAdapter {
                 .post("/car")
                 .then()
                 .spec(badRequest400);
-
     }
 
     public static CarResponse getCar(int carId) {
