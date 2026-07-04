@@ -65,11 +65,15 @@ public class UserDBConnection extends BaseDBConnection {
             }
             rs.close();
             preparedStatement.close();
+
+            // ДОБАВЛЕН ЛОГ
+            log.info("Проверка наличия пользователя {} в БД. Найдено записей: {}", userId, count);
             return count;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
+
     public int getHouseIdByUserId(int userId) {
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(

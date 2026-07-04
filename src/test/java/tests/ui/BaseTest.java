@@ -2,6 +2,7 @@ package tests.ui;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.logevents.SelenideLogger;
+import db.UserDBConnection;
 import ui.dto.User;
 import io.qameta.allure.selenide.AllureSelenide;
 import listners.TestListener;
@@ -36,6 +37,9 @@ public class BaseTest {
     protected CreateHousePage createHousePage;
     protected UpdateUserHousePage updateUserHousePage;
     protected ReadHousePage readHousePage;
+    protected UsersCreateNewPage usersCreateNewPage;
+
+    protected UserDBConnection userDBConnection;
 
     @BeforeClass
     public void setUp() {  // Убрали static
@@ -136,5 +140,8 @@ public class BaseTest {
         createHousePage = new CreateHousePage();
         updateUserHousePage = new UpdateUserHousePage();
         readHousePage = new ReadHousePage();
+        usersCreateNewPage = new UsersCreateNewPage();
+
+        userDBConnection = new UserDBConnection();
     }
 }
