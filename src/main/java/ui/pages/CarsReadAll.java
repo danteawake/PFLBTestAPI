@@ -61,7 +61,7 @@ public class CarsReadAll extends BasePage {
                 .toList();
         Assert.assertEquals(gotCollectionInt, initCollectionIntSorted);
         log.info("Проверка на идентичность массивов ASC пройдена успешно");
-//Проверяем сортировку DESC
+        //Проверяем сортировку DESC
         log.info("Начинаем проверку сортировки DESC");
         Collections.reverse(initCollectionIntSorted);
         $("[aria-label='sort']").$(byText("ID")).click();
@@ -90,7 +90,7 @@ public class CarsReadAll extends BasePage {
 
         Assert.assertEquals(gotCollectionString, initCollectionStringSorted);
         log.info("Проверка на идентичность массивов ASC пройдена успешно");
-//Проверяем сортировку DESC
+        //Проверяем сортировку DESC
         Collections.reverse(initCollectionStringSorted);
 
         $("[aria-label='sort']").$(byText(columName)).click();

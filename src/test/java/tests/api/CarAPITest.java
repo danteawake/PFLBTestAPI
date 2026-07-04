@@ -54,15 +54,15 @@ public class CarAPITest extends BaseAPITest {
         String engineType = carRsUpdated.engineType;
         assertEquals(connection.selectUpdated(carIdUpdated), engineType);
         log.info("Автомобиль с id {} успешно изменен", carIdUpdated);
-
         CarAdapter.deleteCar(carId);                                   //Удаляем созданный автомобиль
         assertEquals(0, connection.deleted(carIdUpdated));
         log.info("Автомобиль с id {} успешно удален", carId);
         connection.close();
     }
+
     @Test(description = "Создание автомобиля с некорректными параметрами",
             testName = "Создание автомобиля с некорректным Engine_Type")
-    public void checkCreatingWithNotAllFields(){
+    public void checkCreatingWithNotAllFields() {
         CarDBConnection connection = new CarDBConnection();
         connection.connect();
         CarAdapter.createCarWithIncorrectEngineType(carRqWithWrongEngineType);

@@ -36,7 +36,7 @@ public class CreateNewCarPage extends BasePage {
     @Step("Создаем автомобиль")
     public int addNewCar(Car car) {
         sleep(1000);
-        new InputCar("Engine", 2).write(car.getEngine_Type(), 2);
+        new InputCar("Engine", 2).write(car.getEngineType(), 2);
         sleep(1000);
         new InputCar("Mark", 3).write(car.getMark(), 3);
         sleep(1000);
@@ -63,7 +63,7 @@ public class CreateNewCarPage extends BasePage {
     @Step("Создаем автомобиль не со всеми полями")
     public void createCarWithNotAllFields(CarNotFull carNotFull) {
         sleep(1000);
-        new InputCar("Engine", 2).write(carNotFull.getEngine_Type(), 2);
+        new InputCar("Engine", 2).write(carNotFull.getEngineType(), 2);
         sleep(1000);
         new InputCar("Mark", 3).write(carNotFull.getMark(), 3);
         sleep(1000);
