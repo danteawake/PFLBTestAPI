@@ -3,6 +3,7 @@ package tests.ui;
 import api.adapters.CarAdapter;
 import api.adapters.LoginAdapter;
 import db.CarDBConnection;
+import io.qameta.allure.Owner;
 import ui.dto.Car;
 import ui.dto.CarNotFull;
 import ui.dto.User;
@@ -15,11 +16,7 @@ import org.testng.annotations.Test;
 import static org.testng.AssertJUnit.assertEquals;
 
 @Log4j2
-@Test(description = "Открытие страницы логина с корректными кредами",
-testName = "Открытие страницы логина")
-@Description("Открытие страницы логина с корректными кредами")
 public class CarTest extends BaseTest {
-
     private String apiToken; // Поле для хранения токена внутри класса
 
     @BeforeMethod(description = "Получение токена авторизации для предварительных API-шагов")
@@ -28,12 +25,20 @@ public class CarTest extends BaseTest {
         apiToken = LoginAdapter.loginApi().getAccessToken();
     }
 
+    @Test(description = "Открытие страницы логина с корректными кредами",
+            testName = "Открытие страницы логина")
+    @Description("Открытие страницы логина с корректными кредами")
+    @Owner("Тощевикова Ольга")
     public void checkOpenedPage() {
         loginPage.openPage().login(
                 User.userStandard().getUsername(),
                 User.userStandard().getPassword());
     }
-@Description("Сортировка автомобилей")
+
+    @Test(description = "Сортировка автомобилей",
+            testName = "Сортировка автомобилей")
+    @Description("Сортировка автомобилей")
+    @Owner("Тощевикова Ольга")
     public void checkCarsSorting() {
         carReaAll.openPage()
                 .checkOpenedPage()
@@ -45,7 +50,10 @@ public class CarTest extends BaseTest {
                 .checkSortingByPrice();
     }
 
+    @Test(description = "Создание автомобиля с корректными данными",
+            testName = "Создание автомобиля с корректными данными")
     @Description("Создание автомобиля с корректными данными")
+    @Owner("Тощевикова Ольга")
     public void checkCreatingCar() {
         loginPage.openPage()
                 .login(User.userStandard().getUsername(),
@@ -63,7 +71,10 @@ public class CarTest extends BaseTest {
         connection.close();
     }
 
+    @Test(description = "Создание автомобиля не со всеми полями",
+            testName = "Создание автомобиля не со всеми полями")
     @Description("Создание автомобиля не со всеми полями")
+    @Owner("Тощевикова Ольга")
     public void checkCreatingCarWithNotAllFields() {
         loginPage.openPage()
                 .login(User.userStandard().getUsername(),

@@ -1,16 +1,16 @@
 package ui.dto;
 
+import com.google.gson.annotations.SerializedName;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
+@AllArgsConstructor
 public class CarNotFull {
-    String Engine_Type;
-    String Model;
-    String Mark;
-
-    public CarNotFull(String engine_Type, String model, String mark) {
-        Engine_Type = engine_Type;
-        Model = model;
-        Mark = mark;
-    }
+    @SerializedName("Engine_Type")
+    String engineType;
+    @SerializedName("Model")
+    String model;
+    @SerializedName("Mark")
+    String mark;
 }

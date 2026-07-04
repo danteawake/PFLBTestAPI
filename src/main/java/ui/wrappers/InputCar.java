@@ -12,7 +12,6 @@ public class InputCar {
     private final String columnName;
     private final int columnNum;
 
-
     public InputCar(String columnName, int columnNum) {
         this.columnName = columnName;
         this.columnNum = columnNum;

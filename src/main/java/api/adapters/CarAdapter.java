@@ -101,16 +101,13 @@ public class CarAdapter extends BaseAdapter {
                 .pathParam("userId", userId)
                 .when()
                 .get("/user/{userId}/cars");
-
         int statusCode = response.statusCode();
-
         Assert.assertEquals(
                 statusCode,
                 200,
                 "БАГ! GET /user/{userId}/cars вернул статус " + statusCode +
                         ", хотя должен быть 200 OK"
         );
-
         return Arrays.asList(response.as(CarResponse[].class));
     }
 }
