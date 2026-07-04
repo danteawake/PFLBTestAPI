@@ -9,26 +9,29 @@ import ui.dto.*;
 
 @Slf4j
 public class AllPostTest extends BaseTest {
-
-    @Test(description = "Проверка открытия страницы All Post",
-          testName = "Открытие страницы All Post")
-    @Description("Проверка успешного открытия страницы All Post после авторизации")
-    @Owner("Шемякина Юлия")
-    public void checkOpenAllPostPage() {
-
+    private void login() {
         loginPage.openPage()
                 .login(testUsername, testPassword);
-
+    }
+    private void openAllPost() {
         allPostPage.openPage()
                 .checkPageOpened();
     }
 
+    @Test(description = "Проверка открытия страницы All Post",
+            testName = "Открытие страницы All Post")
+    @Description("Проверка успешного открытия страницы All Post после авторизации")
+    @Owner("Шемякина Юлия")
+    public void checkOpenAllPostPage() {
+        login();
+        openAllPost();
+    }
+
     @Test(description = "Проверка создания пользователя через All Post",
-          testName = "Создание пользователя")
+            testName = "Создание пользователя")
     @Description("Проверка успешного создания пользователя через форму All Post")
     @Owner("Шемякина Юлия")
     public void checkCreateUserWithFirstName() {
-
         UserCreateData userCreateData = UserCreateData.builder()
                 .firstName("Alex")
                 .lastName("Ivanov")
@@ -37,30 +40,25 @@ public class AllPostTest extends BaseTest {
                 .money(1000)
                 .build();
 
-        loginPage.openPage()
-                .login(testUsername, testPassword);
+        login();
+        openAllPost();
+        allPostPage.createUser(userCreateData);
 
-        allPostPage.openPage()
-                .checkPageOpened()
-                .createUser(userCreateData);
         Assert.assertEquals(allPostPage.getStatusMessage(),
-                "Status: Successfully pushed, code: 201"
-        );
+                "Status: Successfully pushed, code: 201");
         Assert.assertTrue(allPostPage.getCreatedUserId() > 0,
                 "ID пользователя не был сгенерирован");
     }
 
     @Test(description = "Проверка добавления денег пользователю",
-          testName = "Добавление денег пользователю")
+            testName = "Добавление денег пользователю")
     @Description("Проверка успешного пополнения баланса пользователя")
     @Owner("Шемякина Юлия")
     public void checkAddMoneyToUser() {
-
         double initialMoney = 500;
         double addedMoney = 500;
 
-        log.info("Создаём пользователя с балансом {}", initialMoney);
-        UserCreateData userCreateData = UserCreateData.builder()//сначала создаем пользователя
+        UserCreateData userCreateData = UserCreateData.builder()
                 .firstName("Max")
                 .lastName("Ivanov")
                 .age(20)
@@ -68,20 +66,17 @@ public class AllPostTest extends BaseTest {
                 .money(initialMoney)
                 .build();
 
-        loginPage.openPage()
-                .login(testUsername, testPassword);
-
-        allPostPage.openPage()
-                .createUser(userCreateData);
+        login();
+        openAllPost();
+        // Создаем пользователя
+        allPostPage.createUser(userCreateData);
 
         int userId = allPostPage.getCreatedUserId();
-        log.info("Пользователь создан, ID = {}", userId);
-
+        // Добавляем деньги
         AddMoneyData addMoneyData = AddMoneyData.builder()
                 .userId(userId)
                 .money(addedMoney)
                 .build();
-        log.info("Добавляем деньги: {}", addedMoney);
         allPostPage.addMoney(addMoneyData);
 
         Assert.assertEquals(
@@ -91,20 +86,15 @@ public class AllPostTest extends BaseTest {
         double expectedBalance = initialMoney + addedMoney;
         double actualBalance = allPostPage.getCurrentMoney();
 
-        log.info("Ожидаемый баланс: {}", expectedBalance);
-        log.info("Фактический баланс: {}", actualBalance);
-
-        Assert.assertEquals(
-                actualBalance,
-                expectedBalance,
+        Assert.assertEquals(actualBalance,expectedBalance,
                 "Баланс пользователя рассчитан неверно");
     }
+
     @Test(description = "Проверка создания дома",
-          testName = "Создание дома")
+            testName = "Создание дома")
     @Description("Проверка успешного создания дома через форму All Post")
     @Owner("Шемякина Юлия")
     public void checkCreateHouse() {
-
         HouseCreateData houseData = HouseCreateData.builder()
                 .floors(2)
                 .price(350000)
@@ -114,12 +104,9 @@ public class AllPostTest extends BaseTest {
                 .coldNotCoveredParking(1)
                 .build();
 
-        loginPage.openPage()
-                .login(testUsername, testPassword);
-
-        allPostPage.openPage()
-                .checkPageOpened()
-                .createHouse(houseData);
+        login();
+        openAllPost();
+        allPostPage.createHouse(houseData);
 
         Assert.assertEquals(
                 allPostPage.getCreateHouseStatusMessage(),
@@ -130,12 +117,12 @@ public class AllPostTest extends BaseTest {
                 "ID дома не был сгенерирован"
         );
     }
-    @Test(description = "Проверка добавления дома пользователю",
-          testName = "Добавление дома пользователю")
-    @Description("Проверка успешного заселения пользователя в дом")
-    @Owner("Шемякина Юлия")
-    public void checkAddHouseToUser() {
 
+    @Test(description = "Проверка заселения и выселения пользователя через All Post",
+            testName = "Заселение и выселение пользователя из дома")
+    @Description("Проверка успешного заселения и выселения пользователя из дома через форму All Post")
+    @Owner("Шемякина Юлия")
+    public void checkSettleAndEvictUser() {
         UserCreateData userCreateData = UserCreateData.builder()
                 .firstName("Alex")
                 .lastName("Ivanov")
@@ -143,7 +130,6 @@ public class AllPostTest extends BaseTest {
                 .sex("MALE")
                 .money(100000)
                 .build();
-
         HouseCreateData houseCreateData = HouseCreateData.builder()
                 .floors(5)
                 .price(50000)
@@ -153,39 +139,46 @@ public class AllPostTest extends BaseTest {
                 .coldNotCoveredParking(2)
                 .build();
 
-        loginPage.openPage()
-                .login(testUsername, testPassword);
-
-        allPostPage.openPage()
-                .checkPageOpened()
-                .createUser(userCreateData);
+        login();
+        openAllPost();
+        // Создаем пользователя
+        allPostPage.createUser(userCreateData);
 
         int userId = allPostPage.getCreatedUserId();
-
+        // Создаем дом
         allPostPage.createHouse(houseCreateData);
 
         int houseId = allPostPage.getCreatedHouseId();
-
+        // Заселяем пользователя
         AddHouseData addHouseData = AddHouseData.builder()
                 .userId(userId)
                 .houseId(houseId)
                 .action("settle")
                 .build();
-
         allPostPage.addHouse(addHouseData);
 
         Assert.assertEquals(
                 allPostPage.getAddHouseStatusMessage(),
-                "Status: Successfully pushed, code: 200"
-        );
+                "Status: Successfully pushed, code: 200");
+        // Выселяем пользователя
+        AddHouseData evictData = AddHouseData.builder()
+                .userId(userId)
+                .houseId(houseId)
+                .action("evict")
+                .build();
 
+        allPostPage.addHouse(evictData);
+
+        Assert.assertEquals(
+                allPostPage.getAddHouseStatusMessage(),
+                "Status: Successfully pushed, code: 200");
     }
+
     @Test(description = "Проверка создания машины",
-          testName = "Создание машины")
+            testName = "Создание машины")
     @Description("Проверка успешного создания машины")
     @Owner("Шемякина Юлия")
     public void checkCreateCar() {
-
         CarCreateData carCreateData = CarCreateData.builder()
                 .engineType("Gasoline")
                 .model("BMW X5")
@@ -193,31 +186,26 @@ public class AllPostTest extends BaseTest {
                 .price(3500000.0)
                 .build();
 
-        loginPage.openPage()
-                .login(testUsername, testPassword);
+        login();
+        openAllPost();
 
-        allPostPage.openPage()
-                .checkPageOpened()
-                .createCar(carCreateData);
+        allPostPage.createCar(carCreateData);
 
         Assert.assertEquals(
                 allPostPage.getCreateCarStatusMessage(),
                 "Status: Successfully pushed, code: 201"
         );
-
         Assert.assertTrue(
                 allPostPage.getCreatedCarId() > 0,
                 "ID машины не был сгенерирован"
         );
     }
-    @Test(description = "Проверка добавления машины пользователю",
-          testName = "Добавление машины пользователю"
-    )
-    @Description("Проверка успешной покупки машины пользователем")
-    @Owner("Шемякина Юлия")
-    public void checkAddCarToUser() {
 
-        // создаем USER
+    @Test(description = "Проверка покупки и продажи машины через All Post",
+            testName = "Покупка и продажа машины")
+    @Description("Проверка успешной покупки и продажи машины пользователем через форму All Post")
+    @Owner("Шемякина Юлия")
+    public void checkBuyAndSellCar() {
         UserCreateData userCreateData = UserCreateData.builder()
                 .firstName("Alex")
                 .lastName("Ivanov")
@@ -225,8 +213,6 @@ public class AllPostTest extends BaseTest {
                 .sex("MALE")
                 .money(600000)
                 .build();
-
-        // создаем CAR
         CarCreateData carCreateData = CarCreateData.builder()
                 .engineType("Gasoline")
                 .model("BMW X5")
@@ -234,19 +220,17 @@ public class AllPostTest extends BaseTest {
                 .price(500000.00)
                 .build();
 
-        loginPage.openPage()
-                .login(testUsername, testPassword);
-
-        allPostPage.openPage()
-                .checkPageOpened()
-                .createUser(userCreateData);
+        login();
+        openAllPost();
+        // Создаем пользователя
+        allPostPage.createUser(userCreateData);
 
         int userId = allPostPage.getCreatedUserId();
-
+        // Создаем машину
         allPostPage.createCar(carCreateData);
 
         int carId = allPostPage.getCreatedCarId();
-
+        // Покупаем машину
         AddCarData addCarToUserData = AddCarData.builder()
                 .userId(userId)
                 .carId(carId)
@@ -254,6 +238,19 @@ public class AllPostTest extends BaseTest {
                 .build();
 
         allPostPage.addCarToUser(addCarToUserData);
+
+        Assert.assertEquals(
+                allPostPage.getAddCarStatusMessage(),
+                "Status: Successfully pushed, code: 200"
+        );
+        // Продаем машину
+        AddCarData sellCarData = AddCarData.builder()
+                .userId(userId)
+                .carId(carId)
+                .action("sellCar")
+                .build();
+
+        allPostPage.addCarToUser(sellCarData);
 
         Assert.assertEquals(
                 allPostPage.getAddCarStatusMessage(),

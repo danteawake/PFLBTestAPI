@@ -7,7 +7,6 @@ import io.qameta.allure.Step;
 
 @Log4j2
 public class RadioButton {
-
     private final ElementsCollection radioButtons;
     private final String label;
 
@@ -19,7 +18,6 @@ public class RadioButton {
     @Step("Выбираем значение '{value}' для поля '{label}'")
     public void select(String value) {
         log.info("Выбираем значение '{}' для поля '{}'", value, label);
-
         radioButtons.findBy(Condition.value(value))
                 .click();
     }

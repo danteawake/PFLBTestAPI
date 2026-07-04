@@ -6,7 +6,6 @@ import io.qameta.allure.Step;
 
 @Log4j2
 public class Input {
-
     private final SelenideElement element;
     private final String label;
 

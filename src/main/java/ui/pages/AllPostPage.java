@@ -13,6 +13,8 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class AllPostPage extends BasePage {
     private final SelenideElement workspace = $("section.workspace");
+
+    // Создание пользователя
     private final Input firstNameInput =
             new Input($("#first_name_send"), "First Name");
     private final Input lastNameInput =
@@ -29,13 +31,13 @@ public class AllPostPage extends BasePage {
             "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
     private final SelenideElement newUserIdMessage = $x("//input[@id='first_name_send']" +
             "/ancestor::table/following-sibling::div//button[contains(@class,'newId')]");
+
+    // Добавление денег пользователю
     private final Input addMoneyUserIdInput =
             new Input($x("(//input[@id='id_send'])[1]"),"User ID");
-    private final Input addMoneyInput = new Input($x("(//input[@id='money_send'])[2]"),
-                    "Money");
+    private final Input addMoneyInput = new Input($x("(//input[@id='money_send'])[2]"),"Money");
     private final SelenideElement addMoneyPushButton =
             $x("(//button[contains(@class,'tableButton')])[2]");
-
     private final SelenideElement addMoneyStatusMessage =
             $x("(//button[contains(@class,'status')])[2]");
     private final SelenideElement newBalanceMessage =
@@ -45,16 +47,12 @@ public class AllPostPage extends BasePage {
     private final Input floorsInput =
             new Input($("#floor_send"), "Floors");
     private final Input priceInput = new Input($("#price_send"), "Price");
-
     private final Input warmCoveredParkingInput = new Input($("#parking_first_send"),
             "Warm covered parking");
-
     private final Input warmNotCoveredParkingInput = new Input($("#parking_second_send"),
                     "Warm not covered parking");
-
     private final Input coldCoveredParkingInput = new Input($("#parking_third_send"),
                     "Cold covered parking");
-
     private final Input coldNotCoveredParkingInput = new Input($("#parking_fourth_send"),
                     "Cold not covered parking");
     private final SelenideElement createHousePushButton =
@@ -64,8 +62,7 @@ public class AllPostPage extends BasePage {
     private final SelenideElement newHouseIdMessage =
             $x("(//button[contains(@class,'newId')])[3]");
 
-// добавление дома пользователю
-
+    // Добавление дома пользователю
     private final Input addHouseUserIdInput =
             new Input($x("(//input[@id='id_send'])[2]"),"User ID");
     private final Input houseIdInput =
@@ -74,11 +71,10 @@ public class AllPostPage extends BasePage {
             new RadioButton($$("input[name='settleOrEvict']"),"Action");
     private final SelenideElement addHousePushButton =
             $x("(//button[contains(@class,'tableButton')])[3]");
-
     private final SelenideElement addHouseStatusMessage =
             $x("(//button[contains(@class,'status')])[3]");
 
-    // создание автомобиля
+    // Создание автомобиля
     private final Input carEngineTypeInput = new Input($("#car_engine_type_send"),
                     "Car engine type");
     private final Input carMarkInput = new Input($("#car_mark_send"),
@@ -89,27 +85,23 @@ public class AllPostPage extends BasePage {
                     "Car price");
     private final SelenideElement createCarPushButton = $x("//input[@id='car_engine_type_send']" +
                             "/ancestor::table/../div//button[contains(@class,'tableButton')]");
-
     private final SelenideElement createCarStatusMessage = $x("//input[@id='car_engine_type_send']" +
                             "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
-
     private final SelenideElement newCarIdMessage = $x("//input[@id='car_engine_type_send']" +
                             "/ancestor::table/following-sibling::div//button[contains(@class,'newId')]");
 
-    //добавление автомобиля пользователю
-    private final Input addCarUserIdInput = new Input($x("//input[@id='car_send']/ancestor::tr//input[@id='id_send']"),
-                    "User ID");
+    // Добавление автомобиля пользователю
+    private final Input addCarUserIdInput = new Input($x("//input[@id='car_send']" +
+                            "/ancestor::tr//input[@id='id_send']"),"User ID");
     private final Input addCarIdInput = new Input($("#car_send"),"Car ID");
     private final SelenideElement buyCarRadioButton =
             $x("//input[@id='car_send']/ancestor::tr//input[@value='buyCar']");
-
     private final SelenideElement sellCarRadioButton =
             $x("//input[@id='car_send']/ancestor::tr//input[@value='sellCar']");
     private final SelenideElement addCarPushButton = $x("//input[@id='car_send']" +
                     "/ancestor::table/following-sibling::div//button[contains(@class,'tableButton')]");
     private final SelenideElement addCarStatusMessage = $x("//input[@id='car_send']" +
                     "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
-
 
     @Step("Открытие страницы All Post")
     public AllPostPage openPage() {
@@ -121,14 +113,12 @@ public class AllPostPage extends BasePage {
     @Step("Проверяем открытие страницы All Post")
     public AllPostPage checkPageOpened() {
         workspace.shouldBe(visible);
-
         log.info("Страница All Post успешно открыта");
         return this;
     }
 
     @Step("Создаём пользователя")
     public AllPostPage createUser(UserCreateData userCreateData) {
-
         log.info("Создание пользователя: {}", userCreateData);
         firstNameInput.setValue(userCreateData.getFirstName());
         lastNameInput.setValue(userCreateData.getLastName());
@@ -137,7 +127,6 @@ public class AllPostPage extends BasePage {
         moneyInput.setValue(String.valueOf(userCreateData.getMoney()));
         pushToApiButton.click();
         log.info("Кнопка PUSH TO API нажата");
-
         return this;
     }
 
@@ -157,6 +146,7 @@ public class AllPostPage extends BasePage {
         log.info("Получен ID созданного пользователя: {}", userId);
         return userId;
     }
+
     @Step("Добавляем деньги пользователю")
     public AllPostPage addMoney(AddMoneyData addMoneyData) {
         log.info("Добавляем деньги пользователю: {}", addMoneyData);
@@ -168,6 +158,7 @@ public class AllPostPage extends BasePage {
         log.info("Кнопка PUSH TO API нажата");
         return this;
     }
+
     @Step("Получаем статус добавления денег")
     public String getAddMoneyStatusMessage() {
         addMoneyStatusMessage.shouldBe(visible)
@@ -177,21 +168,23 @@ public class AllPostPage extends BasePage {
         log.info("Получен статус: {}", status);
         return status;
     }
+
     @Step("Получаем текущий баланс пользователя")
     public double getCurrentMoney() {
         String text = newBalanceMessage.shouldBe(visible).getText();
         log.info("Получен баланс пользователя: {}", text);
         return Double.parseDouble(text.trim());
     }
+
     @Step("Получаем новый баланс пользователя")
     public String getNewBalanceMessage() {
         String balance = newBalanceMessage.getText();
         log.info("Получен новый баланс: {}", balance);
         return balance;
     }
+
     @Step("Создаём дом")
     public AllPostPage createHouse(HouseCreateData houseData) {
-
         log.info("Создание дома: {}", houseData);
         floorsInput.setValue(String.valueOf(houseData.getFloors()));
         priceInput.setValue(String.valueOf(houseData.getPrice()));
@@ -201,17 +194,17 @@ public class AllPostPage extends BasePage {
         coldNotCoveredParkingInput.setValue(String.valueOf(houseData.getColdNotCoveredParking()));
         createHousePushButton.click();
         log.info("Кнопка PUSH TO API нажата");
-
         return this;
     }
+
     @Step("Получаем статус создания дома")
     public String getCreateHouseStatusMessage() {
         createHouseStatusMessage.shouldHave(text("Successfully pushed"));
         String status = createHouseStatusMessage.getText();
         log.info("Получен статус создания дома: {}", status);
-
         return status;
     }
+
     @Step("Получаем ID созданного дома")
     public int getCreatedHouseId() {
         newHouseIdMessage.shouldHave(text("New house ID:"));
@@ -223,16 +216,15 @@ public class AllPostPage extends BasePage {
 
     @Step("Добавляем дом пользователю")
     public AllPostPage addHouse(AddHouseData data) {
-
         log.info("Добавляем дом пользователю: {}", data);
         addHouseUserIdInput.setValue(String.valueOf(data.getUserId()));
         houseIdInput.setValue(String.valueOf(data.getHouseId()));
         settleOrEvictRadioButton.select(data.getAction());
         addHousePushButton.click();
         log.info("Кнопка PUSH TO API нажата");
-
         return this;
     }
+
     @Step("Получаем статус добавления дома")
     public String getAddHouseStatusMessage() {
         addHouseStatusMessage.shouldNotHave(text("not pushed"));
@@ -240,6 +232,7 @@ public class AllPostPage extends BasePage {
         log.info("Получен статус: {}", status);
         return status;
     }
+
     @Step("Создаём машину")
     public AllPostPage createCar(CarCreateData carData) {
         log.info("Создание машины: {}", carData);
@@ -249,9 +242,9 @@ public class AllPostPage extends BasePage {
         carPriceInput.setValue(String.valueOf(carData.getPrice()));
         createCarPushButton.click();
         log.info("Кнопка PUSH TO API нажата");
-
         return this;
     }
+
     @Step("Получаем статус создания машины")
     public String getCreateCarStatusMessage() {
         createCarStatusMessage.shouldHave(text("Successfully pushed"));
@@ -259,9 +252,9 @@ public class AllPostPage extends BasePage {
         log.info("Получен статус создания машины: {}", status);
         return status;
     }
+
     @Step("Получаем ID созданной машины")
     public int getCreatedCarId() {
-
         newCarIdMessage.shouldHave(text("New car ID:"));
         String text = newCarIdMessage.getText();
         int carId = Integer.parseInt(text.replace("New car ID:", "").trim());
@@ -276,9 +269,9 @@ public class AllPostPage extends BasePage {
         settleOrEvictRadioButton.select(data.getAction());
         addCarPushButton.click();
         log.info("Кнопка PUSH TO API нажата");
-
         return this;
     }
+
     @Step("Получаем статус добавления машины пользователю")
     public String getAddCarStatusMessage() {
         addCarStatusMessage.shouldNotHave(text("not pushed"));
