@@ -36,7 +36,7 @@ public class BaseDBConnection {
                 connection.close();
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Ошибка при закрытии соединения,e");
+            throw new RuntimeException("Ошибка при закрытии соединения", e);
         }
         log.info("Подключение к БД успешно закрыто");
     }

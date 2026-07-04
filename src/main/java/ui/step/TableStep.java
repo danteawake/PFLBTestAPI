@@ -32,6 +32,27 @@ public class TableStep {
         return page;
     }
 
+    @Step("Получаем значение ячейки таблицы '{columnName}', строка №{rowNumber}")
+    public String  getTableElementValue(ElementsCollection tableHeaders, ElementsCollection tableRows,
+                                      String columnName, int rowNumber) {
+        int columnIndex = -1;
+        for (int i = 0; i < tableHeaders.size(); i++) {
+            String headerText = tableHeaders.get(i).getText().replace("\u00A0", " ").trim();
+            if (headerText.equalsIgnoreCase(columnName.trim())) {
+                columnIndex = i;
+                break;
+            }
+        }
+        if (columnIndex == -1) {
+            throw new IllegalArgumentException("Колонка с названием '" + columnName + "' не найдена в таблице!");
+        }
+
+        String cellText = tableRows.get(rowNumber - 1).$$("td").get(columnIndex).getText();
+        log.info("Значение в ячейке [колонка: {}, строка: {}]: {}",
+                columnName, rowNumber, cellText);
+        return cellText;
+    }
+
     @Step("Проверяем, что на кнопке статуса отображается текст '{expectedText}'")
     public <T> T checkStatusButtonText(T page, SelenideElement statusButton, String expectedText) {
         String actualText = statusButton.getText().trim();

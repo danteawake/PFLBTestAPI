@@ -4,6 +4,7 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
+import ui.wrappers.StatusButton;
 
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
@@ -21,7 +22,7 @@ public class UsersReadUserWithCar extends BasePage {
 
     private final SelenideElement userIdInput = $("#user_input");
     private final SelenideElement readButton = $(byText("Read"));
-    private final SelenideElement statusButton = $("button.status");
+    private final StatusButton statusButton = new StatusButton($("button.status"),"statusButton") ;
 
     @Step("Открытие страницы Users -> Read user with car")
     public UsersReadUserWithCar openPage() {
@@ -53,6 +54,7 @@ public class UsersReadUserWithCar extends BasePage {
 
     @Step("Проверяем сообщение о статусе ответа: '{expectedText}'")
     public UsersReadUserWithCar checkStatusMessage(String expectedText) {
-        return tableStep.checkStatusButtonText(this, statusButton, expectedText);
+        statusButton.checkText(expectedText);
+        return this;
     }
 }

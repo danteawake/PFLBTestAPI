@@ -18,6 +18,5 @@ public class LoginAPITest extends BaseAPITest {
     public void loginAPIGetTokenTest() {
         // Используем токен, который автоматически прилетел из @BeforeClass
         assertNotNull(token, "Токен в BaseAPITest пустой!");
-        System.out.println("Наш полученный токен: " + token);
     }
 }
