@@ -17,7 +17,6 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import tests.ui.BaseTest;
-
 import java.util.Collections;
 
 public class AllPostJDBCTest extends BaseTest {
@@ -34,7 +33,6 @@ public class AllPostJDBCTest extends BaseTest {
     @Description("Пользователь создаётся через форму All Post, после чего проверяется его наличие в базе данных")
     @Owner("Шемякина Юлия")
     public void checkCreateUserFromAllPostInDB() {
-
         loginPage.openPage()
                 .login(testUsername, testPassword);
         UserCreateData user = UserCreateData.builder()
@@ -82,7 +80,6 @@ public class AllPostJDBCTest extends BaseTest {
     public void checkAddMoneyAndDeleteUser() {
         loginPage.openPage()
                 .login(testUsername, testPassword);
-
         // Создаем пользоателя через API
         double initialMoney = 1000;
 
@@ -127,15 +124,14 @@ public class AllPostJDBCTest extends BaseTest {
         // Проверяем что удален в бд
         Assert.assertEquals(db.deleted(userId), 0,
                 "Пользователь не удалён из БД");
-
         db.close();
     }
+
     @Test(  description = "Проверка заселения пользователя в дом через AllPost UI с проверкой БД",
             testName = "Проверка в БД добавления дома AllPost"    )
     @Description("Создание пользователя через API, добавление дома через AllPost UI и проверка данных в базе данных")
     @Owner("Шемякина Юлия")
     public void checkAddHouseToUserAndDB() {
-
         // Создаём пользователя через API
         UserRequest userRequest = UserRequest.builder()
                 .firstName("Alex")
