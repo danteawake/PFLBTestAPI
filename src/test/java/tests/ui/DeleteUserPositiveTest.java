@@ -29,7 +29,6 @@ public class DeleteUserPositiveTest extends BaseTest {
     @Owner("Konstantin")
     @Description("Проверка удаления пользователя")
     public void checkDeleteUser() {
-
         UserResponse createdUser = UserAdapter.createUser(userRequest);
         int userId = createdUser.id;
         log.info("Пользователь создан. ID = {}", userId);

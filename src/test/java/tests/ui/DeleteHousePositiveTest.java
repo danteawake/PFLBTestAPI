@@ -37,18 +37,15 @@ public class DeleteHousePositiveTest extends BaseTest {
         HouseResponse houseResponse = HouseAdapter.createHouse(request);
         int houseId = houseResponse.id;
         log.info("Дом создан. ID = {}", houseId);
-
         //удаляем дом через ui
         loginPage.openPage().login(testUsername, testPassword);
         allDeletePage.openPage()
                 .isPageOpened()
                 .input("house", houseId)
                 .clickDelete("house");
-
         Thread.sleep(3000);
         assertEquals("Status: 204", allDeletePage.getStatus("house"));
         log.info("Дом удален. ID = {}", houseId);
-
         //проверяем через БД, что дома действительно нет
         HouseDBConnection connection = new HouseDBConnection();
         connection.connect();
