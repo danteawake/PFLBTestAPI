@@ -6,6 +6,7 @@ import api.adapters.UserAdapter;
 import api.adapters.LoginAdapter;
 import api.models.car.CarRequest;
 import api.models.car.CarResponse;
+import db.CarDBConnection;
 import db.UserDBConnection;
 import ui.dto.AddCarData;
 import ui.dto.AddHouseData;
@@ -204,7 +205,7 @@ public class AllPostJDBCTest extends BaseTest {
                 "Status: Successfully pushed, code: 200",
                 "Неверный статус добавления машины через AllPost UI");
         // Проверяем в БД
-        UserDBConnection db = new UserDBConnection();
+        CarDBConnection db = new CarDBConnection();
         db.connect();
 
         int actualCarId = db.getCarIdByUserId(userId);
