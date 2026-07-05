@@ -94,25 +94,4 @@ public class UserDBConnection extends BaseDBConnection {
             throw new RuntimeException("Ошибка при получении house_id пользователя", e);
         }
     }
-
-    public int getCarIdByUserId(int userId) {
-        try {
-            PreparedStatement ps = connection.prepareStatement(
-                    "SELECT id FROM car WHERE person_id = ?");
-            ps.setInt(1, userId);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                int carId = rs.getInt("id");
-                log.info("car найден: {}", carId);
-                rs.close();
-                ps.close();
-                return carId;
-            }
-            log.warn("car НЕ найден userId={}", userId);
-            return -1;
-        } catch (SQLException e) {
-            log.error("ERROR getCarIdByUserId userId={}", userId, e);
-            throw new RuntimeException("Ошибка при получении car по userId", e);
-        }
-    }
 }
