@@ -65,8 +65,6 @@ public class UserDBConnection extends BaseDBConnection {
             }
             rs.close();
             preparedStatement.close();
-
-            // ДОБАВЛЕН ЛОГ
             log.info("Проверка наличия пользователя {} в БД. Найдено записей: {}", userId, count);
             return count;
         } catch (SQLException e) {
@@ -77,20 +75,44 @@ public class UserDBConnection extends BaseDBConnection {
     public int getHouseIdByUserId(int userId) {
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(
-                    "SELECT house_id FROM person WHERE id = ?"
-            );
+                    "SELECT house_id FROM person WHERE id = ?");
             preparedStatement.setInt(1, userId);
             ResultSet rs = preparedStatement.executeQuery();
             int houseId = -1;
             if (rs.next()) {
                 houseId = rs.getInt("house_id");
+                log.info("house_id найден: {}", houseId);
+            } else {
+                log.warn("house_id НЕ найден userId={}", userId);
             }
             rs.close();
             preparedStatement.close();
             return houseId;
 
         } catch (SQLException e) {
+            log.error("ERROR getHouseIdByUserId userId={}", userId, e);
             throw new RuntimeException("Ошибка при получении house_id пользователя", e);
+        }
+    }
+
+    public int getCarIdByUserId(int userId) {
+        try {
+            PreparedStatement ps = connection.prepareStatement(
+                    "SELECT id FROM car WHERE person_id = ?");
+            ps.setInt(1, userId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                int carId = rs.getInt("id");
+                log.info("car найден: {}", carId);
+                rs.close();
+                ps.close();
+                return carId;
+            }
+            log.warn("car НЕ найден userId={}", userId);
+            return -1;
+        } catch (SQLException e) {
+            log.error("ERROR getCarIdByUserId userId={}", userId, e);
+            throw new RuntimeException("Ошибка при получении car по userId", e);
         }
     }
 }
