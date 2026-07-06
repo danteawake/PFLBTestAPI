@@ -17,6 +17,10 @@ public class RadioButton {
 
     @Step("Выбираем значение '{value}' для поля '{label}'")
     public void select(String value) {
+        // для негативных тестов
+        if (value == null || value.isEmpty()) {
+        log.info("Sex не выбран (null/empty) — пропускаем выбор"); return;
+        }
         log.info("Выбираем значение '{}' для поля '{}'", value, label);
         radioButtons.findBy(Condition.value(value))
                 .click();

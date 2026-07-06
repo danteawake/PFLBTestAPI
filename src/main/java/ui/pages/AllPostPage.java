@@ -279,4 +279,14 @@ public class AllPostPage extends BasePage {
         log.info("Получен статус: {}", status);
         return status;
     }
+
+    // для негативных тестов
+    @Step("Получаем статус ошибки")
+    public String getErrorStatusMessage() {
+        statusMessage.shouldBe(visible);
+        String status = statusMessage.getText();
+        log.info("Получен статус ошибки: {}", status);
+        return status;
+    }
+
 }

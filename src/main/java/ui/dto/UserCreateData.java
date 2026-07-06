@@ -8,7 +8,7 @@ import lombok.Value;
 public class UserCreateData {
     String firstName;
     String lastName;
-    int age;
+    Integer age;
     String sex;
-    double money;
+    Double money;
 }
