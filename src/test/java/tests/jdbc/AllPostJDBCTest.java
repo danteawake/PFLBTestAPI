@@ -45,7 +45,7 @@ public class AllPostJDBCTest extends BaseTest {
                 .lastName("Ivanov")
                 .age(25)
                 .sex("MALE")
-                .money(1000)
+                .money(1000.00)
                 .build();
         // Создаем user через UI (AllPost)
         allPostPage.openPage()

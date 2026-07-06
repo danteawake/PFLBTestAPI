@@ -37,7 +37,7 @@ public class AllPostTest extends BaseTest {
                 .lastName("Ivanov")
                 .age(25)
                 .sex("MALE")
-                .money(1000)
+                .money(1000.00)
                 .build();
 
         login();
@@ -128,7 +128,7 @@ public class AllPostTest extends BaseTest {
                 .lastName("Ivanov")
                 .age(25)
                 .sex("MALE")
-                .money(100000)
+                .money(100000.00)
                 .build();
         HouseCreateData houseCreateData = HouseCreateData.builder()
                 .floors(5)
@@ -211,7 +211,7 @@ public class AllPostTest extends BaseTest {
                 .lastName("Ivanov")
                 .age(25)
                 .sex("MALE")
-                .money(600000)
+                .money(600000.00)
                 .build();
         CarCreateData carCreateData = CarCreateData.builder()
                 .engineType("Gasoline")
