@@ -26,12 +26,11 @@ public class DeleteUserPositiveTest extends BaseTest {
     @SneakyThrows
     @Test(description = "Проверка удаления пользователя",
             testName = "Проверка удаления пользователя")
-    @Owner("Konstantin")
+    @Owner("Кучма Константин")
     @Description("Проверка удаления пользователя")
     public void checkDeleteUser() {
         UserResponse createdUser = UserAdapter.createUser(userRequest);
         int userId = createdUser.id;
-        log.info("Пользователь создан. ID = {}", userId);
         //удаляем автомобиль через ui
         loginPage.openPage().login(testUsername, testPassword);
         allDeletePage.openPage()
@@ -40,12 +39,10 @@ public class DeleteUserPositiveTest extends BaseTest {
                 .clickDelete("user");
         Thread.sleep(3000);
         assertEquals("Status: 204", allDeletePage.getStatus("user"));
-        log.info("Пользователь удален. ID = {}", userId);
         //проверяем через БД, что пользователя действительно нет
         UserDBConnection connection = new UserDBConnection();
         connection.connect();
         assertEquals(0, connection.deleted(userId));
-        log.info("Пользователь с id {} отсутствует в БД", userId);
         connection.close();
     }
 }

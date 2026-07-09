@@ -30,13 +30,12 @@ public class DeleteHousePositiveTest extends BaseTest {
     @SneakyThrows
     @Test(description = "Проверка удаления дома",
             testName = "Проверка удаления дома")
-    @Owner("Konstantin")
+    @Owner("Кучма Константин")
     @Description("Проверка удаления дома")
     public void checkDeleteHouse() {
         //Создаем дом через api
         HouseResponse houseResponse = HouseAdapter.createHouse(request);
         int houseId = houseResponse.id;
-        log.info("Дом создан. ID = {}", houseId);
         //удаляем дом через ui
         loginPage.openPage().login(testUsername, testPassword);
         allDeletePage.openPage()
@@ -45,12 +44,10 @@ public class DeleteHousePositiveTest extends BaseTest {
                 .clickDelete("house");
         Thread.sleep(3000);
         assertEquals("Status: 204", allDeletePage.getStatus("house"));
-        log.info("Дом удален. ID = {}", houseId);
         //проверяем через БД, что дома действительно нет
         HouseDBConnection connection = new HouseDBConnection();
         connection.connect();
         assertEquals(0, connection.deleted(houseId));
-        log.info("Дом с id {} отсутствует в БД", houseId);
         connection.close();
     }
 }

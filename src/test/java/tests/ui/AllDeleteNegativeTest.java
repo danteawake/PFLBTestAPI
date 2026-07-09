@@ -27,7 +27,7 @@ public class AllDeleteNegativeTest extends BaseTest {
     @Test(dataProvider = "DeleteTest",
             description = "Проверка ошибок при удалении",
             testName = "Проверка ошибок при удалении")
-    @Owner("Konstantin")
+    @Owner("Кучма Константин")
     @Description("Проверка ошибок  при удалении")
     public void notValidDeleteData(int id, String button, String status) {
         loginPage.openPage().login(testUsername, testPassword);
