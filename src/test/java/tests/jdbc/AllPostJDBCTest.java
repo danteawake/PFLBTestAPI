@@ -3,7 +3,6 @@ package tests.jdbc;
 import api.adapters.CarAdapter;
 import api.adapters.HouseAdapter;
 import api.adapters.UserAdapter;
-import api.adapters.LoginAdapter;
 import api.models.car.CarRequest;
 import api.models.car.CarResponse;
 import db.CarDBConnection;
@@ -19,19 +18,11 @@ import api.models.house.HouseResponse;
 import api.models.user.UserRequest;
 import api.models.user.UserResponse;
 import org.testng.Assert;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import tests.ui.BaseTest;
 import java.util.Collections;
 
 public class AllPostJDBCTest extends BaseTest {
-
-    private String apiToken;
-
-    @BeforeMethod(description = "Получение токена перед тестом через API логин")
-    public void setUpToken() {
-        apiToken = LoginAdapter.loginApi().getAccessToken();
-    }
 
     @Test(description = "Проверка, что пользователь, созданный через All Post, сохраняется в БД",
             testName = "Проверка в БД созданого через AllPost пользователя")
@@ -167,7 +158,8 @@ public class AllPostJDBCTest extends BaseTest {
 
     @Test(  description = "Проверка покупки машины пользователем через AllPost UI с проверкой БД",
             testName = "Проверка в БД добавления машины AllPost")
-    @Description("Создание пользователя и машины через API, добавление машины через AllPost UI и проверка данных в базе данных")
+    @Description("Создание пользователя и машины через API, добавление машины через AllPost UI " +
+                    "и проверка данных в базе данных")
     @Owner("Шемякина Юлия")
     public void checkAddCarFromAllPostInDB() {
         // Создаём пользователя через API
@@ -213,5 +205,5 @@ public class AllPostJDBCTest extends BaseTest {
         Assert.assertEquals(actualCarId, carId,
                 "Машина не привязалась к пользователю в БД");
         db.close();
-        }
+    }
 }

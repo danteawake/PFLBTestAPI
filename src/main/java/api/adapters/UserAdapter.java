@@ -32,19 +32,6 @@ public class UserAdapter extends BaseAdapter {
                 .as(UserResponse.class);
     }
 
-    public static UserResponse addMoney(int userId, double amount) {
-        return given()
-                .spec(BaseAdapter.getAuthenticatedSpec())
-                .pathParam("userId", userId)
-                .pathParam("amount", amount)
-                .when()
-                .post("/user/{userId}/money/{amount}")
-                .then()
-                .spec(BaseAdapter.ok200)
-                .extract()
-                .as(UserResponse.class);
-    }
-
     // Создаёт пользователя со случайными данными (имя, фамилия, возраст, пол) и заданным балансом. Использует Faker для генерации реалистичных данных.
     public static UserResponse createRandomUser(double money) {
         Faker faker = new Faker();
