@@ -2,13 +2,11 @@ package tests.ui;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
-import lombok.extern.slf4j.Slf4j;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import ui.dto.UserCreateData;
 
-@Slf4j
 public class AllPostNegativeTest extends BaseTest {
 
     private void login() {
