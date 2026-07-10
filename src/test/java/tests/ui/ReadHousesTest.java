@@ -7,7 +7,6 @@ import io.qameta.allure.Owner;
 import io.qameta.allure.Story;
 import lombok.extern.log4j.Log4j2;
 import org.testng.annotations.Test;
-import ui.pages.ReadHousePage;
 
 import java.util.Collections;
 import java.util.List;
@@ -53,7 +52,7 @@ public class ReadHousesTest extends BaseTest {
                 .openPage()
                 .login(testUsername, testPassword);
         readHousePage.openPageAll();
-        assertFalse(readHousePage.buttonIsWorked(),
+        assertTrue(readHousePage.buttonIsWorked(),
                 "Управляющий элемент Reload не работает");
     }
 
@@ -67,10 +66,10 @@ public class ReadHousesTest extends BaseTest {
         readHousePage
                 .openPageOneById()
                 .clickRead(id);
-        List<String> lodgersReadOneByIDPageSaved = ReadHousePage.lodgersReadOneByIDPage();
+        List<String> lodgersReadOneByIDPageSaved = readHousePage.lodgersReadOneByIDPage();
         readHousePage.openPageAll();
         assertEquals(lodgersReadOneByIDPageSaved,
-                ReadHousePage.lodgersReadAllHousePage(id),
+                readHousePage.lodgersReadAllHousePage(id),
                 "Данные о жильцах не совпадают");
     }
 
@@ -86,7 +85,7 @@ public class ReadHousesTest extends BaseTest {
         readHousePage
                 .openPageOneById()
                 .clickRead(id);
-        List<String> lodgersNameSaved = ReadHousePage.lodgersNameOneByIDPage();
+        List<String> lodgersNameSaved = readHousePage.lodgersNameOneByIDPage();
         List<String> lodgersFromDB = connection.getUsersFromHouse(id);
         Collections.sort(lodgersFromDB); //сортировка перед сравнением
         Collections.sort(lodgersNameSaved);
