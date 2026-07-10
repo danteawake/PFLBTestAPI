@@ -23,9 +23,11 @@ public class ReadHousesTest extends BaseTest {
     @Test(priority = 1, description = "Проверка, что на странице есть пустые поля")
     @Description("Проверка, что на странице есть пустые поля")
     public void checkFieldsIsEmpty() {
-        loginPage.openPage().login(testUsername, testPassword);
+        loginPage
+                .openPage()
+                .login(testUsername, testPassword);
         readHousePage
-                .openPageOne()
+                .openPageOneById()
                 .clickRead(138);
         assertTrue(readHousePage.hasEmptyFields(),
                 "Пустых полей нет");
@@ -34,9 +36,11 @@ public class ReadHousesTest extends BaseTest {
     @Test(priority = 2, description = "Проверка, что на странице нет пустых полей")
     @Description("Проверка, что на странице нет пустых полей")
     public void checkFieldsIsNotEmpty() {
-        loginPage.openPage().login(testUsername, testPassword);
+        loginPage
+                .openPage()
+                .login(testUsername, testPassword);
         readHousePage
-                .openPageOne()
+                .openPageOneById()
                 .clickRead(1);
         assertFalse(readHousePage.hasEmptyFields(),
                 "Имеются пустые поля на странице");
@@ -45,7 +49,9 @@ public class ReadHousesTest extends BaseTest {
     @Test(priority = 3, description = "Обновление страницы через УЭ Reload")
     @Description("Обновление страницы через УЭ Reload")
     public void checkReloadButton() {
-        loginPage.openPage().login(testUsername, testPassword);
+        loginPage
+                .openPage()
+                .login(testUsername, testPassword);
         readHousePage.openPageAll();
         assertFalse(readHousePage.buttonIsWorked(),
                 "Управляющий элемент Reload не работает");
@@ -59,7 +65,7 @@ public class ReadHousesTest extends BaseTest {
                 .openPage()
                 .login(testUsername, testPassword);
         readHousePage
-                .openPageOne()
+                .openPageOneById()
                 .clickRead(id);
         List<String> lodgersReadOneByIDPageSaved = ReadHousePage.lodgersReadOneByIDPage();
         readHousePage.openPageAll();
@@ -78,11 +84,11 @@ public class ReadHousesTest extends BaseTest {
                 .openPage()
                 .login(testUsername, testPassword);
         readHousePage
-                .openPageOne()
+                .openPageOneById()
                 .clickRead(id);
         List<String> lodgersNameSaved = ReadHousePage.lodgersNameOneByIDPage();
         List<String> lodgersFromDB = connection.getUsersFromHouse(id);
-        Collections.sort(lodgersFromDB); //сортировка перед сравнение
+        Collections.sort(lodgersFromDB); //сортировка перед сравнением
         Collections.sort(lodgersNameSaved);
         assertEquals(lodgersFromDB,
                 lodgersNameSaved,
