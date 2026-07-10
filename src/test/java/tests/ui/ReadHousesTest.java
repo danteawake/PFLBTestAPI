@@ -18,7 +18,7 @@ import static org.testng.Assert.*;
 @Owner("Лямкина Татьяна")
 public class ReadHousesTest extends BaseTest {
 
-    @Test(priority = 1)
+    @Test(priority = 1, description = "Проверка, что на странице есть пустые поля")
     @Description("Проверка, что на странице есть пустые поля")
     public void checkFieldsIsEmpty() {
         loginPage.openPage().login(testUsername, testPassword);
@@ -29,7 +29,7 @@ public class ReadHousesTest extends BaseTest {
                 "Пустых полей нет");
     }
 
-    @Test(priority = 2)
+    @Test(priority = 2, description = "Проверка, что на странице нет пустых полей")
     @Description("Проверка, что на странице нет пустых полей")
     public void checkFieldsIsNotEmpty() {
         loginPage.openPage().login(testUsername, testPassword);
@@ -40,7 +40,7 @@ public class ReadHousesTest extends BaseTest {
                 "Имеются пустые поля на странице");
     }
 
-    @Test(priority = 3)
+    @Test(priority = 3, description = "Обновление страницы через УЭ Reload")
     @Description("Обновление страницы через УЭ Reload")
     public void checkReloadButton() {
         loginPage.openPage().login(testUsername, testPassword);
@@ -49,7 +49,7 @@ public class ReadHousesTest extends BaseTest {
                 "Управляющий элемент Reload не работает");
     }
 
-    @Test(priority = 4)
+    @Test(priority = 4, description = "Сравнение данных о жильцах с ReadAllHousesPage и ReadOneByIDPage")
     @Description("Сравнение данных о жильцах с ReadAllHousesPage и ReadOneByIDPage")
     public void checkingTheDataWithTheReadAllPage() {
         Integer id = 1;

@@ -102,7 +102,7 @@ public class ReadHousePage extends BasePage {
         return isEqual;
     }
 
-    @Step("Поиск дома по ID: {ID} и нажатие кнопки Read")
+    @Step("Поиск дома по ID: {id} и нажатие кнопки Read")
     public void clickRead(Integer id) {
         log.info("Поиск дома по ID: {}", id);
         sendId.setValue(String.valueOf(id));
