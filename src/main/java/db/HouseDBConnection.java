@@ -1,9 +1,14 @@
 package db;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
+@Slf4j
 public class HouseDBConnection extends BaseDBConnection {
 
     public int deleted(int houseId) {
@@ -30,4 +35,30 @@ public class HouseDBConnection extends BaseDBConnection {
         }
     }
 
+    public List<String> getUsersFromHouse(int houseId) {
+        List<String> users = new ArrayList<>();
+        try {
+            String query = """
+                    SELECT first_name FROM person WHERE house_id = ?""";
+            PreparedStatement preparedStatement = connection.prepareStatement(query);
+            preparedStatement.setInt(1, houseId);
+            ResultSet rs = preparedStatement.executeQuery();
+
+            while (rs.next()) {
+                String firstName = rs.getString("first_name");
+                users.add(firstName);
+                log.info("Найден пользователь: {} в доме: {}", firstName, houseId);
+            }
+
+            if (users.isEmpty()) {
+                log.warn("В доме {} не найдены пользователи", houseId);
+            } else {
+                log.info("Всего найдено {} пользователей в доме: {}", users.size(), houseId);
+            }
+            return users;
+        } catch (SQLException e) {
+            log.error("Ошибка при получении списка пользователей", e);
+            throw new RuntimeException("Ошибка при получении списка пользователей", e);
+        }
+    }
 }

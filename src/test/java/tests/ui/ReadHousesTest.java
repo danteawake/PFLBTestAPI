@@ -1,5 +1,6 @@
 package tests.ui;
 
+import db.HouseDBConnection;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Owner;
@@ -8,6 +9,7 @@ import lombok.extern.log4j.Log4j2;
 import org.testng.annotations.Test;
 import ui.pages.ReadHousePage;
 
+import java.util.Collections;
 import java.util.List;
 
 import static org.testng.Assert.*;
@@ -64,5 +66,27 @@ public class ReadHousesTest extends BaseTest {
         assertEquals(lodgersReadOneByIDPageSaved,
                 ReadHousePage.lodgersReadAllHousePage(id),
                 "Данные о жильцах не совпадают");
+    }
+
+    @Test(priority = 5, description = "Сравнение жильцов по именам с таблицы БД и ReadOneByIDPage")
+    @Description("Сравнение жильцов по именам с таблицы БД и ReadOneByIDPage")
+    public void checkingTheNameWithTheOneByIDPage() {
+        HouseDBConnection connection = new HouseDBConnection();
+        connection.connect();
+        int id = 1;
+        loginPage
+                .openPage()
+                .login(testUsername, testPassword);
+        readHousePage
+                .openPageOne()
+                .clickRead(id);
+        List<String> lodgersNameSaved = ReadHousePage.lodgersNameOneByIDPage();
+        List<String> lodgersFromDB = connection.getUsersFromHouse(id);
+        Collections.sort(lodgersFromDB); //сортировка перед сравнение
+        Collections.sort(lodgersNameSaved);
+        assertEquals(lodgersFromDB,
+                lodgersNameSaved,
+                "Данные о жильцах не совпадают");
+        connection.close();
     }
 }
