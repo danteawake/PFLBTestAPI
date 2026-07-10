@@ -1,8 +1,8 @@
 package api.adapters;
 
 
-import ui.dto.User;
 import api.models.login.LoginResponse;
+import ui.dto.User;
 
 import static io.restassured.RestAssured.given;
 

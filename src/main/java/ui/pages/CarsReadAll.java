@@ -7,7 +7,6 @@ import org.testng.Assert;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -18,6 +17,7 @@ import static com.codeborne.selenide.Selenide.*;
 
 @Log4j2
 public class CarsReadAll extends BasePage {
+
     protected final static String SORT_BUTTON_ID = "table tbody tr td:nth-child(1)";
     protected final static String SORT_BUTTON_STRING = "table tbody tr td:nth-child(%s)";
     protected final static String SORT_BUTTON_PRICE = "table tbody tr td:nth-child(5)";

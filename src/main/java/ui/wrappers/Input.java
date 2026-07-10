@@ -1,11 +1,12 @@
 package ui.wrappers;
 
 import com.codeborne.selenide.SelenideElement;
-import lombok.extern.log4j.Log4j2;
 import io.qameta.allure.Step;
+import lombok.extern.log4j.Log4j2;
 
 @Log4j2
 public class Input {
+
     private final SelenideElement element;
     private final String label;
 

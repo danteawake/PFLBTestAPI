@@ -1,9 +1,8 @@
 package ui.wrappers;
 
 import com.codeborne.selenide.SelenideElement;
-import lombok.extern.log4j.Log4j2;
 import io.qameta.allure.Step;
-import org.testng.Assert;
+import lombok.extern.log4j.Log4j2;
 
 @Log4j2
 public class StatusButton {

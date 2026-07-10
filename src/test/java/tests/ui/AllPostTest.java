@@ -7,10 +7,12 @@ import org.testng.annotations.Test;
 import ui.dto.*;
 
 public class AllPostTest extends BaseTest {
+
     private void login() {
         loginPage.openPage()
                 .login(testUsername, testPassword);
     }
+
     private void openAllPost() {
         allPostPage.openPage()
                 .checkPageOpened();
@@ -84,7 +86,7 @@ public class AllPostTest extends BaseTest {
         double expectedBalance = initialMoney + addedMoney;
         double actualBalance = allPostPage.getCurrentMoney();
 
-        Assert.assertEquals(actualBalance,expectedBalance,
+        Assert.assertEquals(actualBalance, expectedBalance,
                 "Баланс пользователя рассчитан неверно");
     }
 

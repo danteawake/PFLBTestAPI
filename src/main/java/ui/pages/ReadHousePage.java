@@ -11,7 +11,8 @@ import java.util.stream.Collectors;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.Selenide.$$x;
+import static com.codeborne.selenide.Selenide.$x;
 import static org.testng.Assert.assertFalse;
 
 @Log4j2
@@ -25,6 +26,30 @@ public class ReadHousePage extends BasePage {
     private static final String lodgersOneId = "//*[@id='root']/div/section/div/table[2]/tbody/tr/td";
     private static final SelenideElement sendId = $x("//input[@type ='number']");
     private static final SelenideElement buttonRead = $x("//button[@class='tableButton btn btn-primary']");
+
+    @Step("Получение информации по жильцам на странице {pageName}")
+    private static List<String> getLodgersList(String xpath, String pageName) {
+        log.info("Сбор информации по жильцам на странице {}", pageName);
+        List<String> lodgersList = $$x(xpath)
+                .shouldHave(sizeGreaterThan(0)) //ждем появления элемента в коллекции
+                .texts()
+                .stream()
+                .sorted()
+                .collect(Collectors.toList());
+        log.info("Найдено всего {} элементов о жильцах", lodgersList.size());
+        return lodgersList;
+    }
+
+    @Step("Получение информации по жильцам на странице ReadAllHousesPage")
+    public static List<String> lodgersReadAllHousePage(Integer id) {
+        String xpath = String.format(lodgersIdRealAll, id);
+        return getLodgersList(xpath, "ReadAllHousesPage");
+    }
+
+    @Step("Получение информации по жильцам на странице ReadOneByIDPage")
+    public static List<String> lodgersReadOneByIDPage() {
+        return getLodgersList(lodgersOneId, "ReadOneByIDPage");
+    }
 
     @Step("Открытие страницы Read All House")
     public void openPageAll() {
@@ -85,30 +110,6 @@ public class ReadHousePage extends BasePage {
         buttonRead.click();
         log.info("Ожидаем загрузку таблицы");
         $$x("//td").shouldHave(sizeGreaterThan(0));
-    }
-
-    @Step("Получение информации по жильцам на странице {pageName}")
-    private static List<String> getLodgersList(String xpath, String pageName) {
-        log.info("Сбор информации по жильцам на странице {}", pageName);
-        List<String> lodgersList = $$x(xpath)
-                .shouldHave(sizeGreaterThan(0)) //ждем появления элемента в коллекции
-                .texts()
-                .stream()
-                .sorted()
-                .collect(Collectors.toList());
-        log.info("Найдено всего {} элементов о жильцах", lodgersList.size());
-        return lodgersList;
-    }
-
-    @Step("Получение информации по жильцам на странице ReadAllHousesPage")
-    public static List<String> lodgersReadAllHousePage(Integer id) {
-        String xpath = String.format(lodgersIdRealAll, id);
-        return getLodgersList(xpath, "ReadAllHousesPage");
-    }
-
-    @Step("Получение информации по жильцам на странице ReadOneByIDPage")
-    public static List<String> lodgersReadOneByIDPage() {
-        return getLodgersList(lodgersOneId, "ReadOneByIDPage");
     }
 
 }
