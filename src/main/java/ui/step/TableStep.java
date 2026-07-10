@@ -1,7 +1,6 @@
 package ui.step;
 
 import com.codeborne.selenide.ElementsCollection;
-import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 import org.testng.Assert;
@@ -33,8 +32,8 @@ public class TableStep {
     }
 
     @Step("Получаем значение ячейки таблицы '{columnName}', строка №{rowNumber}")
-    public String  getTableElementValue(ElementsCollection tableHeaders, ElementsCollection tableRows,
-                                      String columnName, int rowNumber) {
+    public String getTableElementValue(ElementsCollection tableHeaders, ElementsCollection tableRows,
+                                       String columnName, int rowNumber) {
         int columnIndex = -1;
         for (int i = 0; i < tableHeaders.size(); i++) {
             String headerText = tableHeaders.get(i).getText().replace("\u00A0", " ").trim();
@@ -51,13 +50,5 @@ public class TableStep {
         log.info("Значение в ячейке [колонка: {}, строка: {}]: {}",
                 columnName, rowNumber, cellText);
         return cellText;
-    }
-
-    @Step("Проверяем, что на кнопке статуса отображается текст '{expectedText}'")
-    public <T> T checkStatusButtonText(T page, SelenideElement statusButton, String expectedText) {
-        String actualText = statusButton.getText().trim();
-        log.info("Текст на кнопке статуса: '{}'. Ожидаемый: '{}'", actualText, expectedText);
-        Assert.assertEquals(actualText, expectedText, "Текст на кнопке статуса не совпадает!");
-        return page;
     }
 }

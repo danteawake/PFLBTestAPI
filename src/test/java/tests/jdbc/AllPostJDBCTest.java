@@ -5,21 +5,22 @@ import api.adapters.HouseAdapter;
 import api.adapters.UserAdapter;
 import api.models.car.CarRequest;
 import api.models.car.CarResponse;
-import db.CarDBConnection;
-import db.UserDBConnection;
-import ui.dto.AddCarData;
-import ui.dto.AddHouseData;
-import ui.dto.AddMoneyData;
-import ui.dto.UserCreateData;
-import io.qameta.allure.Owner;
-import jdk.jfr.Description;
 import api.models.house.HouseRequest;
 import api.models.house.HouseResponse;
 import api.models.user.UserRequest;
 import api.models.user.UserResponse;
+import db.CarDBConnection;
+import db.UserDBConnection;
+import io.qameta.allure.Owner;
+import jdk.jfr.Description;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import tests.ui.BaseTest;
+import ui.dto.AddCarData;
+import ui.dto.AddHouseData;
+import ui.dto.AddMoneyData;
+import ui.dto.UserCreateData;
+
 import java.util.Collections;
 
 public class AllPostJDBCTest extends BaseTest {
@@ -109,8 +110,8 @@ public class AllPostJDBCTest extends BaseTest {
         db.close();
     }
 
-    @Test(  description = "Проверка заселения пользователя в дом через AllPost UI с проверкой БД",
-            testName = "Проверка в БД добавления дома AllPost"    )
+    @Test(description = "Проверка заселения пользователя в дом через AllPost UI с проверкой БД",
+            testName = "Проверка в БД добавления дома AllPost")
     @Description("Создание пользователя через API, добавление дома через AllPost UI и проверка данных в базе данных")
     @Owner("Шемякина Юлия")
     public void checkAddHouseFromAllPostInDB() {
@@ -156,10 +157,10 @@ public class AllPostJDBCTest extends BaseTest {
         db.close();
     }
 
-    @Test(  description = "Проверка покупки машины пользователем через AllPost UI с проверкой БД",
+    @Test(description = "Проверка покупки машины пользователем через AllPost UI с проверкой БД",
             testName = "Проверка в БД добавления машины AllPost")
     @Description("Создание пользователя и машины через API, добавление машины через AllPost UI " +
-                    "и проверка данных в базе данных")
+            "и проверка данных в базе данных")
     @Owner("Шемякина Юлия")
     public void checkAddCarFromAllPostInDB() {
         // Создаём пользователя через API

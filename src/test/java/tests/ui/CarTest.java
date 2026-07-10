@@ -4,19 +4,20 @@ import api.adapters.CarAdapter;
 import api.adapters.LoginAdapter;
 import db.CarDBConnection;
 import io.qameta.allure.Owner;
-import ui.dto.Car;
-import ui.dto.CarNotFull;
-import ui.dto.User;
 import jdk.jfr.Description;
 import lombok.extern.log4j.Log4j2;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import ui.dto.Car;
+import ui.dto.CarNotFull;
+import ui.dto.User;
 
 import static org.testng.AssertJUnit.assertEquals;
 
 @Log4j2
 public class CarTest extends BaseTest {
+
     private String apiToken; // Поле для хранения токена внутри класса
 
     @BeforeMethod(description = "Получение токена авторизации для предварительных API-шагов")

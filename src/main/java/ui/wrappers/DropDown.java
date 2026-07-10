@@ -7,6 +7,7 @@ import static com.codeborne.selenide.Selectors.byText;
 
 @Log4j2
 public class DropDown {
+
     private final String tab;
     private final String choice;
 

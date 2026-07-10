@@ -28,7 +28,8 @@ public class AllPostNegativeTest extends BaseTest {
                 {"Alex", "Ivanov", null}
         };
     }
-    @Test(  description = "Негативный тест: проверка пустых обязательных полей на форме AllPost",
+
+    @Test(description = "Негативный тест: проверка пустых обязательных полей на форме AllPost",
             testName = "Пустые firstName/lastName/age",
             dataProvider = "emptyRequiredFields")
     @Description("Проверка, что пользователь не создаётся при пустых обязательных полях на форме AllPost")
@@ -54,7 +55,8 @@ public class AllPostNegativeTest extends BaseTest {
                 "Ожидалась ошибка валидации"
         );
     }
-    @Test(  description = "Негативный тест: не выбран пол на форме AllPost",
+
+    @Test(description = "Негативный тест: не выбран пол на форме AllPost",
             testName = "Empty sex field")
     @Description("Проверка, что пользователь не создаётся без выбора пола на форме AllPost")
     @Owner("Шемякина Юлия")
@@ -80,7 +82,7 @@ public class AllPostNegativeTest extends BaseTest {
         );
     }
 
-    @Test(  description = "Негативный тест: пользователь без значения money на форме AllPost",
+    @Test(description = "Негативный тест: пользователь без значения money на форме AllPost",
             testName = "Empty money field")
     @Description("Проверка, что пользователь не создаётся при пустом поле money на форме AllPost")
     @Owner("Шемякина Юлия")

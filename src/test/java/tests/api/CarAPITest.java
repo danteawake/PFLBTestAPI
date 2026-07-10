@@ -1,11 +1,11 @@
 package tests.api;
 
 import api.adapters.CarAdapter;
-import db.CarDBConnection;
-import lombok.extern.slf4j.Slf4j;
 import api.models.car.CarRequest;
 import api.models.car.CarRequestUpdate;
 import api.models.car.CarResponse;
+import db.CarDBConnection;
+import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.Test;
 
 import static org.testng.AssertJUnit.assertEquals;

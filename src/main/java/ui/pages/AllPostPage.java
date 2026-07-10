@@ -6,12 +6,14 @@ import lombok.extern.log4j.Log4j2;
 import ui.dto.*;
 import ui.wrappers.Input;
 import ui.wrappers.RadioButton;
+
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 @Log4j2
 
 public class AllPostPage extends BasePage {
+
     private final SelenideElement workspace = $("section.workspace");
 
     // Создание пользователя
@@ -34,8 +36,8 @@ public class AllPostPage extends BasePage {
 
     // Добавление денег пользователю
     private final Input addMoneyUserIdInput =
-            new Input($x("(//input[@id='id_send'])[1]"),"User ID");
-    private final Input addMoneyInput = new Input($x("(//input[@id='money_send'])[2]"),"Money");
+            new Input($x("(//input[@id='id_send'])[1]"), "User ID");
+    private final Input addMoneyInput = new Input($x("(//input[@id='money_send'])[2]"), "Money");
     private final SelenideElement addMoneyPushButton =
             $x("(//button[contains(@class,'tableButton')])[2]");
     private final SelenideElement addMoneyStatusMessage =
@@ -50,11 +52,11 @@ public class AllPostPage extends BasePage {
     private final Input warmCoveredParkingInput = new Input($("#parking_first_send"),
             "Warm covered parking");
     private final Input warmNotCoveredParkingInput = new Input($("#parking_second_send"),
-                    "Warm not covered parking");
+            "Warm not covered parking");
     private final Input coldCoveredParkingInput = new Input($("#parking_third_send"),
-                    "Cold covered parking");
+            "Cold covered parking");
     private final Input coldNotCoveredParkingInput = new Input($("#parking_fourth_send"),
-                    "Cold not covered parking");
+            "Cold not covered parking");
     private final SelenideElement createHousePushButton =
             $x("(//button[contains(@class,'tableButton')])[6]");
     private final SelenideElement createHouseStatusMessage =
@@ -64,11 +66,11 @@ public class AllPostPage extends BasePage {
 
     // Добавление дома пользователю
     private final Input addHouseUserIdInput =
-            new Input($x("(//input[@id='id_send'])[2]"),"User ID");
+            new Input($x("(//input[@id='id_send'])[2]"), "User ID");
     private final Input houseIdInput =
-            new Input($("#house_send"),"House ID");
+            new Input($("#house_send"), "House ID");
     private final RadioButton settleOrEvictRadioButton =
-            new RadioButton($$("input[name='settleOrEvict']"),"Action");
+            new RadioButton($$("input[name='settleOrEvict']"), "Action");
     private final SelenideElement addHousePushButton =
             $x("(//button[contains(@class,'tableButton')])[3]");
     private final SelenideElement addHouseStatusMessage =
@@ -76,32 +78,32 @@ public class AllPostPage extends BasePage {
 
     // Создание автомобиля
     private final Input carEngineTypeInput = new Input($("#car_engine_type_send"),
-                    "Car engine type");
+            "Car engine type");
     private final Input carMarkInput = new Input($("#car_mark_send"),
-                    "Car mark");
+            "Car mark");
     private final Input carModelInput = new Input($("#car_model_send"),
-                    "Car model");
+            "Car model");
     private final Input carPriceInput = new Input($("#car_price_send"),
-                    "Car price");
+            "Car price");
     private final SelenideElement createCarPushButton = $x("//input[@id='car_engine_type_send']" +
-                            "/ancestor::table/../div//button[contains(@class,'tableButton')]");
+            "/ancestor::table/../div//button[contains(@class,'tableButton')]");
     private final SelenideElement createCarStatusMessage = $x("//input[@id='car_engine_type_send']" +
-                            "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
+            "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
     private final SelenideElement newCarIdMessage = $x("//input[@id='car_engine_type_send']" +
-                            "/ancestor::table/following-sibling::div//button[contains(@class,'newId')]");
+            "/ancestor::table/following-sibling::div//button[contains(@class,'newId')]");
 
     // Добавление автомобиля пользователю
     private final Input addCarUserIdInput = new Input($x("//input[@id='car_send']" +
-                            "/ancestor::tr//input[@id='id_send']"),"User ID");
-    private final Input addCarIdInput = new Input($("#car_send"),"Car ID");
+            "/ancestor::tr//input[@id='id_send']"), "User ID");
+    private final Input addCarIdInput = new Input($("#car_send"), "Car ID");
     private final SelenideElement buyCarRadioButton =
             $x("//input[@id='car_send']/ancestor::tr//input[@value='buyCar']");
     private final SelenideElement sellCarRadioButton =
             $x("//input[@id='car_send']/ancestor::tr//input[@value='sellCar']");
     private final SelenideElement addCarPushButton = $x("//input[@id='car_send']" +
-                    "/ancestor::table/following-sibling::div//button[contains(@class,'tableButton')]");
+            "/ancestor::table/following-sibling::div//button[contains(@class,'tableButton')]");
     private final SelenideElement addCarStatusMessage = $x("//input[@id='car_send']" +
-                    "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
+            "/ancestor::table/following-sibling::div//button[contains(@class,'status')]");
 
     @Step("Открытие страницы All Post")
     public AllPostPage openPage() {
@@ -162,8 +164,8 @@ public class AllPostPage extends BasePage {
     @Step("Получаем статус добавления денег")
     public String getAddMoneyStatusMessage() {
         addMoneyStatusMessage.shouldBe(visible)
-                            .shouldNotHave(text("not pushed"))
-                            .shouldHave(text("200"));
+                .shouldNotHave(text("not pushed"))
+                .shouldHave(text("200"));
         String status = addMoneyStatusMessage.getText();
         log.info("Получен статус: {}", status);
         return status;
@@ -261,6 +263,7 @@ public class AllPostPage extends BasePage {
         log.info("Получен ID машины: {}", carId);
         return carId;
     }
+
     @Step("Добавляем машину пользователю")
     public AllPostPage addCarToUser(AddCarData data) {
         log.info("Добавляем машину пользователю: {}", data);

@@ -8,16 +8,15 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import ui.dto.CreateUserDto;
 
-public class UserCreateTest extends BaseTest{
-
+public class UserCreateTest extends BaseTest {
 
     @Test(priority = 1, description = "Создание user")
     @Description("Создание user")
     @Feature("Users UI")
     @Story("Пользователи")
     @Owner("Егоров Олег")
-    public void createUserDBTest (){
-        loginPage.openPage().login(testUsername,testPassword);
+    public void createUserDBTest() {
+        loginPage.openPage().login(testUsername, testPassword);
         usersCreateNewPage.openPage()
                 .createUser(CreateUserDto.createUserStandard())
                 .clickPushToApiButton()

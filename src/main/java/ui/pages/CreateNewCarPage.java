@@ -1,10 +1,10 @@
 package ui.pages;
 
-import ui.dto.Car;
-import ui.dto.CarNotFull;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 import org.testng.Assert;
+import ui.dto.Car;
+import ui.dto.CarNotFull;
 import ui.wrappers.InputCar;
 
 import java.util.regex.Matcher;
@@ -21,6 +21,14 @@ public class CreateNewCarPage extends BasePage {
     protected final String STATUS_BUTTON = "//button[@class='status btn btn-secondary']";
     protected final String PUSH_TO_API_BUTTON = "//button[@class='tableButton btn btn-primary']";
     protected final String RESULT_BUTTON = "//button[@class='newId btn btn-secondary']";
+
+    @Step("Открытие страницы Cars -> Create New")
+    public CreateNewCarPage openPage() {
+        log.info("Открытие страницы Users -> Read all");
+        open("#/create/cars");
+        sleep(2000);
+        return this;
+    }
 
     @Step("Открываем страницу создания автомобиля")
     public CreateNewCarPage openCreateNewCarPage() {
@@ -73,5 +81,10 @@ public class CreateNewCarPage extends BasePage {
         sleep(3000);
         String status = $x(STATUS_BUTTON).getText(); //плашка Status not pushed
         Assert.assertEquals(status, "Status: Invalid request data");
+    }
+
+    @Step("Проверяем доступна ли кнопка")
+    public void isPushToApiButtonAvailable() {
+        $x(PUSH_TO_API_BUTTON).shouldBe(visible);
     }
 }

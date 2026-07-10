@@ -3,7 +3,6 @@ package tests.ui;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import db.UserDBConnection;
-import ui.dto.User;
 import io.qameta.allure.selenide.AllureSelenide;
 import listners.TestListener;
 import org.apache.logging.log4j.LogManager;
@@ -14,6 +13,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
+import ui.dto.User;
 import ui.pages.*;
 
 @Listeners(TestListener.class)

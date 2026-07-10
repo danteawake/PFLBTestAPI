@@ -7,6 +7,7 @@ import io.qameta.allure.Story;
 import lombok.extern.log4j.Log4j2;
 import org.testng.annotations.Test;
 import ui.pages.ReadHousePage;
+
 import java.util.List;
 
 import static org.testng.Assert.*;
@@ -15,7 +16,7 @@ import static org.testng.Assert.*;
 @Feature("Houses UI")
 @Story("Read House")
 @Owner("Лямкина Татьяна")
-public class ReadHousesTest extends BaseTest{
+public class ReadHousesTest extends BaseTest {
 
     @Test(priority = 1)
     @Description("Проверка, что на странице есть пустые поля")
