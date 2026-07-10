@@ -77,9 +77,9 @@ src/test/java/utils          — Retry-механизм
 | 3 | Сверка данных пользователя и его машины на странице Read user with car | UI  | Совпадают Last name, Mark машины, статус 200            |
 | 4 | Получение токена авторизации через API                                 | API | Токен не пустой                                         |
 | 5 | Проверка получения токена из базового класса `BaseAPITest`             | API | Токен доступен во всех наследниках                      |
-
+| 5 | Создание user                                                          | UI  | Успешное создание                                       |
 **Инфраструктурный вклад:** базовые классы для инициализации WebDriver/RestAssured/токена (`BaseTest`, `BaseAPITest`,
-`BaseAdapter`, `BasePage`), переиспользуемые компоненты `TableStep`, `DropDown`.
+`BaseAdapter`, `BasePage`), переиспользуемые компоненты `TableStep`, `DropDown`. Подключение Allure, подключение jenkins, подключение логирования Log4j2
 
 ---
 
