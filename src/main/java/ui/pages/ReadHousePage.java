@@ -18,14 +18,17 @@ import static org.testng.Assert.assertFalse;
 @Log4j2
 public class ReadHousePage extends BasePage {
 
-    private static final SelenideElement pageHouse = $x("//a[text()='Houses']");
-    private static final SelenideElement pageReadAll = $x("//a[@href='#/read/houses']");
-    private static final SelenideElement pageReadOneId = $x("//a[@href='#/read/house']");
-    private static final SelenideElement buttonReload = $x("//button[text()='Reload']");
-    private static final String lodgersIdRealAll = "//*[@id='root']/div/section/div/table/tbody/tr[%s]/td[5]/table/tbody/tr/td";
-    private static final String lodgersOneId = "//*[@id='root']/div/section/div/table[2]/tbody/tr/td";
-    private static final SelenideElement sendId = $x("//input[@type ='number']");
-    private static final SelenideElement buttonRead = $x("//button[@class='tableButton btn btn-primary']");
+    private static final SelenideElement
+            pageHouse = $x("//a[text()='Houses']"),
+            pageReadAll = $x("//a[@href='#/read/houses']"),
+            pageReadOneId = $x("//a[@href='#/read/house']"),
+            buttonReload = $x("//button[text()='Reload']"),
+            sendId = $x("//input[@type ='number']"),
+            buttonRead = $x("//button[@class='tableButton btn btn-primary']");
+    private static final String
+            lodgersIdRealAll = "//*[@id='root']/div/section/div/table/tbody/tr[%s]/td[5]/table/tbody/tr/td",
+            lodgersOneId = "//*[@id='root']/div/section/div/table[2]/tbody/tr/td",
+            lodgersName = "//*[@id='root']/div/section/div/table[2]/tbody/tr/td[2] ";
 
     @Step("Получение информации по жильцам на странице {pageName}")
     private static List<String> getLodgersList(String xpath, String pageName) {
@@ -44,6 +47,11 @@ public class ReadHousePage extends BasePage {
     public static List<String> lodgersReadAllHousePage(Integer id) {
         String xpath = String.format(lodgersIdRealAll, id);
         return getLodgersList(xpath, "ReadAllHousesPage");
+    }
+
+    @Step("Получение имен жильцов на странице ReadOneByIDPage")
+    public static List<String> lodgersNameOneByIDPage() {
+        return getLodgersList(lodgersName, "ReadOneByIDPage");
     }
 
     @Step("Получение информации по жильцам на странице ReadOneByIDPage")
